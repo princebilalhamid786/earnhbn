@@ -144,7 +144,10 @@ a.mp-btn{display:block;box-sizing:border-box;text-align:center;color:#fff;text-d
 .mp-warn{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.45);color:#fecaca;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5;margin-top:12px;}
 .mp-msg{color:#fca5a5;font-size:13px;min-height:16px;margin:8px 0 0;}
 button:disabled{opacity:.5;cursor:not-allowed;}
-.wd-banner{background:rgba(255,196,60,.12);border:1px solid rgba(255,196,60,.45);color:#fde68a;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:bold;margin-bottom:8px;}
+.cv-row{display:flex;align-items:center;border:1px solid rgba(180,140,255,.3);border-radius:10px;padding:6px 8px;gap:6px;}
+.cv-row input{border:none;flex:1;min-width:0;width:auto;font-size:22px;font-weight:bold;margin:0;padding:6px;outline:none;background:transparent;color:#f2eaff;}
+.cv-row select{width:auto;margin:0;padding:8px;font-weight:bold;}
+.cv-swap{display:block;margin:8px auto;padding:6px 16px;border-radius:50%;font-size:18px;background:rgba(255,255,255,.12);}
 .pp-wrap{position:relative;width:96px;height:96px;margin:4px auto 10px;}
 .pp-circle{width:96px;height:96px;border-radius:50%;background:#8e2de2;color:#fff;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:bold;overflow:hidden;box-shadow:0 0 24px rgba(142,45,226,.6);}
 .pp-edit{position:absolute;bottom:2px;right:2px;background:#00b8a5;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer;}
@@ -436,31 +439,32 @@ button:disabled{opacity:.5;cursor:not-allowed;}
 <div id="convert" class="page">
   <span class="menu-btn" onclick="openSidebar()">☰</span>
   <div class="homebox" style="margin-top:0;">
-    <h2 style="color:#ff8a8a">BHN Coin Convert</h2>
-    <p style="color:#c9b8f5">Convert your BHN coins to PKR or USD</p>
+    <h2 style="color:#ff8a8a">Convert</h2>
+    <p style="color:#c9b8f5">Convert between BHN, PKR and USDT</p>
     <div id="rateLoading" style="color:#10b981;font-size:13px;margin-bottom:10px;">🔄 Fetching live rate...</div>
     <div class="wcard" style="padding:20px;">
-      <div style="text-align:left;margin-bottom:15px;">
+      <div style="text-align:left;">
         <small style="color:#c9b8f5;">You send</small>
-        <div style="display:flex;align-items:center;border:1px solid rgba(180,140,255,.3);border-radius:10px;padding:10px;">
-          <input id="bhnAmount" type="number" value="100" oninput="calculateConvert()" style="border:none;width:70%;font-size:24px;font-weight:bold;margin:0;padding:0;outline:none;background:transparent;color:#f2eaff;">
-          <span style="background:rgba(255,255,255,.08);color:#f2eaff;padding:6px 12px;border-radius:20px;display:flex;align-items:center;">
-            <img data-logo class="bhn-icon-sm" alt="BHN">BHN
-          </span>
+        <div class="cv-row">
+          <input id="cvAmount" type="number" inputmode="decimal" placeholder="0" value="100" oninput="calculateConvert()">
+          <select id="cvFrom" onchange="calculateConvert()">
+            <option value="BHN" selected>BHN</option>
+            <option value="PKR">PKR</option>
+            <option value="USDT">USDT</option>
+          </select>
         </div>
+        <div id="cvAvail" style="font-size:12px;color:#c9b8f5;margin-top:4px;"></div>
       </div>
-      <div style="text-align:left;margin-bottom:15px;">
-        <small style="color:#c9b8f5;">Convert to</small>
-        <select id="convertTarget" onchange="calculateConvert()" style="margin:8px 0 0 0;">
-          <option value="PKR">🇵🇰 PKR</option>
-          <option value="USD">🇺🇸 USD</option>
-        </select>
-      </div>
+      <button class="cv-swap" onclick="swapCurrencies()">⇅</button>
       <div style="text-align:left;margin-bottom:20px;">
         <small style="color:#c9b8f5;">You get</small>
-        <div style="display:flex;align-items:center;border:1px solid rgba(180,140,255,.3);border-radius:10px;padding:10px;">
-          <input id="convertAmount" type="text" value="0.00" readonly style="border:none;width:70%;font-size:24px;font-weight:bold;margin:0;padding:0;outline:none;background:transparent;color:#f2eaff;">
-          <span id="convertTargetLabel" style="background:rgba(255,255,255,.08);color:#f2eaff;padding:8px 15px;border-radius:20px;">🇵🇰 PKR</span>
+        <div class="cv-row">
+          <input id="cvOut" type="text" value="0.00" readonly>
+          <select id="cvTo" onchange="calculateConvert()">
+            <option value="BHN">BHN</option>
+            <option value="PKR" selected>PKR</option>
+            <option value="USDT">USDT</option>
+          </select>
         </div>
       </div>
       <button onclick="convertNow()" style="width:100%;background:#10b981;border-radius:12px;font-size:16px;">Convert Now</button>
@@ -468,11 +472,15 @@ button:disabled{opacity:.5;cursor:not-allowed;}
     <div class="wcard" style="text-align:left;">
       <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
         <span style="color:#c9b8f5;">BHN price</span>
-        <span style="font-weight:bold;">$0.05 <span class="live-badge">FIXED</span></span>
+        <span style="font-weight:bold;">0.05 USDT <span class="live-badge">FIXED</span></span>
       </div>
       <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
-        <span style="color:#c9b8f5;">USD/PKR rate</span>
+        <span style="color:#c9b8f5;">USDT/PKR rate</span>
         <span id="rateText" style="font-weight:bold;">Loading... <span class="live-badge">LIVE</span></span>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+        <span style="color:#c9b8f5;">Your rate</span>
+        <span id="cvRate" style="font-weight:bold;font-size:13px;">--</span>
       </div>
       <div style="display:flex;justify-content:space-between;margin-top:8px;">
         <span style="color:#c9b8f5;">Last updated</span>
@@ -486,17 +494,16 @@ button:disabled{opacity:.5;cursor:not-allowed;}
   <span class="menu-btn" onclick="openSidebar()">☰</span>
   <h2 style="color:#ff8a8a">💸 Withdraw</h2>
   <div class="homebox">
-    <div class="wd-banner">📅 Withdrawal is open only on Sunday</div>
     <div id="wdStatus" style="font-size:13px;font-weight:bold;margin:4px 0 10px;"></div>
-    <h3 style="color:#f2eaff;">Balance: <span id="bal2">0</span> PKR &nbsp;|&nbsp; <span id="bal2USD">0</span> USD</h3>
+    <h3 style="color:#f2eaff;">Balance: <span id="bal2">0</span> PKR &nbsp;|&nbsp; <span id="bal2USD">0</span> USDT</h3>
     <div class="wcard" style="font-size:13px;line-height:1.7;">
       💳 JazzCash: 7,000 – 10,000 PKR<br>
-      🪙 Binance: 25 – 30 USD
+      🪙 Binance: 25 – 30 USDT
     </div>
     <select id="method" onchange="changeWithdrawFields()">
       <option value="">Select Method</option>
       <option value="JazzCash">JazzCash (PKR)</option>
-      <option value="Binance">Binance (USD)</option>
+      <option value="Binance">Binance (USDT)</option>
     </select>
     <div id="withdrawFields">
       <input id="amount" type="number" placeholder="Amount">
@@ -584,6 +591,36 @@ firebase.initializeApp(firebaseConfig);
 const WHATSAPP_CHANNEL_URL="https://whatsapp.com/channel/0029Vb9Kl7CHAdNO1nXoga3Y";
 const SUPPORT_EMAIL="Support.earnbhn@gmail.com";
 
+/* ===== CPAlead Offerwall (home page) =====
+   CPAlead apna page iframe mein block karta hai (ERR_BLOCKED_BY_RESPONSE),
+   is liye iframe ki jagah button se offerwall direct link par khulta hai. */
+const CPALEAD_URL="https://www.fastrsrvr.com/wall/1j9AB0?subid=UID_HERE";
+
+function getOfferwallUrl(){
+  return CPALEAD_URL.replace('UID_HERE',encodeURIComponent(uid));
+}
+function openOfferwallSheet(){
+  let u=getOfferwallUrl();
+  showLink('CPAlead Offerwall','🎁',u,u);
+}
+function loadOfferwall(){
+  let box=document.getElementById('wallContainer');
+  if(!box||!uid)return;
+  if(box.dataset.loaded===uid)return;
+  box.dataset.loaded=uid;
+  let url=getOfferwallUrl();
+  box.style.minHeight='0';
+  box.style.padding='22px 16px';
+  box.style.display='block';
+  box.style.textAlign='center';
+  box.innerHTML=
+    '<div style="font-size:42px;">🎁</div>'+
+    '<div style="font-weight:800;font-size:18px;color:#fff;margin:6px 0 4px;">Complete Offers & Earn</div>'+
+    '<div style="font-size:12px;color:#c9b8f5;margin-bottom:16px;">Tap the button to open the offerwall</div>'+
+    '<a href="'+url+'" target="_blank" rel="noopener" style="display:block;padding:14px;border-radius:14px;font-weight:800;font-size:15px;color:#fff;text-decoration:none;background:linear-gradient(135deg,#00e0c6,#8e2de2 55%,#4a00e0);box-shadow:0 6px 20px rgba(142,45,226,.5);">🚀 Open Offerwall</a>'+
+    '<div style="margin-top:14px;"><span class="link" style="color:#8ff7dd;" onclick="openOfferwallSheet()">Not opening? Tap here</span></div>';
+}
+
 /* Withdrawal rules */
 const MIN_PKR=7000,MAX_PKR=10000,MIN_USD=25,MAX_USD=30;
 
@@ -615,23 +652,17 @@ let userBirthday='',userPhone='',userAddress='';
 
 document.getElementById('supportMail').innerText=SUPPORT_EMAIL;
 
-/* Sunday check (Pakistan time, Firebase server time) */
-let serverOffset=0;
-function isSunday(){return new Date(Date.now()+serverOffset+5*3600000).getUTCDay()===0;}
-firebase.database().ref(".info/serverTimeOffset").on("value",function(s){serverOffset=s.val()||0;updateWithdrawState();});
+/* Withdraw button state (balance check only) */
 function updateWithdrawState(){
   let btn=document.getElementById('wdBtn'),st=document.getElementById('wdStatus');
   if(!btn||!st)return;
   let enough=(BAL_PKR>=MIN_PKR)||(BAL_USD>=MIN_USD);
-  if(!isSunday()){
-    btn.disabled=true;st.style.color='#fca5a5';st.innerText='Withdrawal is closed today. It opens only on Sunday.';
-  }else if(!enough){
+  if(!enough){
     btn.disabled=true;st.style.color='#fca5a5';st.innerText='Your balance is low.';
   }else{
-    btn.disabled=false;st.style.color='#86efac';st.innerText='Withdrawal is open today ✅';
+    btn.disabled=false;st.style.color='#86efac';st.innerText='Withdrawal is open ✅';
   }
 }
-setInterval(updateWithdrawState,60000);
 
 /* ===== LINKS: https only + Copy option (app ke error se bachne ke liye) ===== */
 function showWelcomeTip(){document.getElementById('tipPage').classList.add('open');}
@@ -679,23 +710,59 @@ async function fetchLiveRate(){
   try{
     let res=await fetch('https://api.exchangerate-api.com/v4/latest/USD');
     let data=await res.json();USD_RATE=data.rates.PKR;
-    if(rateEl)rateEl.innerHTML=`1 USD = ${USD_RATE.toFixed(2)} PKR <span class="live-badge">LIVE</span>`;
+    if(rateEl)rateEl.innerHTML=`1 USDT = ${USD_RATE.toFixed(2)} PKR <span class="live-badge">LIVE</span>`;
     if(timeEl)timeEl.innerText='Updated: '+new Date().toLocaleTimeString();
     if(loadEl)loadEl.innerText='✅ Live rate loaded!';
     setTimeout(()=>{if(loadEl)loadEl.innerText='';},2000);calculateConvert();
   }catch(e){
-    if(rateEl)rateEl.innerHTML=`1 USD = ${USD_RATE.toFixed(2)} PKR <span style="background:orange" class="live-badge">OFFLINE</span>`;
+    if(rateEl)rateEl.innerHTML=`1 USDT = ${USD_RATE.toFixed(2)} PKR <span style="background:orange" class="live-badge">OFFLINE</span>`;
     if(loadEl)loadEl.innerText='⚠️ Offline rate used';calculateConvert();
   }
 }
+
+/* ===== CONVERT: BHN / PKR / USDT (har taraf) ===== */
+const CV_FIELD={BHN:'balanceBHN',PKR:'balancePKR',USDT:'balanceUSD'};
+function getBal(c){return c==='BHN'?BAL_BHN:(c==='PKR'?BAL_PKR:BAL_USD);}
+function setBal(c,v){if(c==='BHN')BAL_BHN=v;else if(c==='PKR')BAL_PKR=v;else BAL_USD=v;}
+function toUSDT(c,amt){return c==='BHN'?amt*BHN_PRICE_USD:(c==='PKR'?amt/USD_RATE:amt);}
+function fromUSDT(c,usd){return c==='BHN'?usd/BHN_PRICE_USD:(c==='PKR'?usd*USD_RATE:usd);}
+function roundFor(c,v){return c==='USDT'?Math.round(v*10000)/10000:Math.round(v*100)/100;}
+function fmtCur(c,v){return c==='USDT'?Number(v.toFixed(4)):Number(v.toFixed(2));}
+function convertAmount(from,to,amt){return roundFor(to,fromUSDT(to,toUSDT(from,amt)));}
+function swapCurrencies(){
+  let f=document.getElementById('cvFrom'),t=document.getElementById('cvTo'),x=f.value;
+  f.value=t.value;t.value=x;calculateConvert();
+}
 function calculateConvert(){
-  let bhn=parseFloat(document.getElementById("bhnAmount").value)||0;
-  let target=document.getElementById("convertTarget").value;
-  let usdValue=bhn*BHN_PRICE_USD;
-  let out=0;
-  if(target==='USD'){out=usdValue;document.getElementById("convertTargetLabel").innerHTML='🇺🇸 USD';}
-  else{out=usdValue*USD_RATE;document.getElementById("convertTargetLabel").innerHTML='🇵🇰 PKR';}
-  document.getElementById("convertAmount").value=out.toFixed(2);
+  let from=document.getElementById('cvFrom').value,to=document.getElementById('cvTo').value;
+  let amt=parseFloat(document.getElementById('cvAmount').value)||0;
+  let out=(from===to)?0:convertAmount(from,to,amt);
+  document.getElementById('cvOut').value=(to==='USDT')?out.toFixed(4):out.toFixed(2);
+  document.getElementById('cvAvail').innerText='Available: '+fmtCur(from,getBal(from))+' '+from;
+  document.getElementById('cvRate').innerText='1 '+from+' = '+(Math.round(fromUSDT(to,toUSDT(from,1))*10000)/10000)+' '+to;
+}
+function convertNow(){
+  let from=document.getElementById('cvFrom').value,to=document.getElementById('cvTo').value;
+  let amt=roundFor(from,parseFloat(document.getElementById('cvAmount').value)||0);
+  if(from===to){alert("Please choose two different currencies");return;}
+  if(amt<=0){alert("Enter a valid amount");return;}
+  if(amt>getBal(from)+0.00001){alert("Insufficient "+from+": "+fmtCur(from,getBal(from)));return;}
+  let out=convertAmount(from,to,amt);
+  if(out<=0){alert("Amount is too small to convert");return;}
+  showLoader();
+  let oldFrom=getBal(from),oldTo=getBal(to);
+  setBal(from,roundFor(from,oldFrom-amt));
+  setBal(to,roundFor(to,oldTo+out));
+  updateBalanceDisplay();
+  let u={};u[CV_FIELD[from]]=getBal(from);u[CV_FIELD[to]]=getBal(to);
+  firebase.database().ref("users/"+uid).update(u).then(()=>{
+    hideLoader();
+    alert("✅ "+fmtCur(from,amt)+" "+from+" → "+fmtCur(to,out)+" "+to);
+    document.getElementById('cvAmount').value="";calculateConvert();
+  }).catch(e=>{
+    setBal(from,oldFrom);setBal(to,oldTo);hideLoader();updateBalanceDisplay();calculateConvert();
+    alert("Convert failed: "+e.message);
+  });
 }
 
 function signup(){
@@ -800,9 +867,9 @@ terms:{title:"Terms & Conditions - EarnBHN",html:`
 <h2>1. Eligibility</h2>
 <p>1.1 You must be 18 years or older, or have your parent's permission to use EarnBHN.<br>1.2 One person may create only ONE account. Multiple accounts are strictly prohibited.<br>1.3 You must provide correct information. A fake name, fake phone number or fake payment details are not allowed.</p>
 <h2>2. How Earning Works</h2>
-<p>2.1 Users earn coins and rewards by completing tasks such as watching ads, installing apps, playing games, inviting friends and completing surveys.<br>2.2 Coins have no cash value until they are converted at the current rate shown in the app.<br>2.3 EarnBHN reserves the right to change earning rates, task rewards and withdrawal limits at any time without prior notice.</p>
+<p>2.1 Users earn coins and rewards by completing tasks such as watching ads, installing apps, playing games, inviting friends and completing surveys.<br>2.2 Coins have no cash value until they are converted at the current rate shown in the app.<br>2.3 EarnBHN reserves the right to change earning rates, task rewards and withdrawal limits at any time without prior notice.<br>2.4 BHN, PKR and USDT balances can be converted into each other at the rates shown in the app.</p>
 <h2>3. Withdrawal Policy</h2>
-<p>3.1 Withdrawals are open only on Sunday (Pakistan time). On all other days the withdrawal button stays disabled.<br>3.2 JazzCash: minimum Rs. 7,000 and maximum Rs. 10,000 per request. Binance: minimum $25 and maximum $30 per request.<br>3.3 You can request a withdrawal only when your balance reaches the minimum amount for the selected method.<br>3.4 Every request starts as "Pending". After verification it changes to "Approving", and once the payment has been sent it changes to "Approved".<br>3.5 Payments are processed within 24 to 72 working hours after verification.<br>3.6 Withdrawals are supported only on JazzCash and Binance accounts provided by the user. The user is responsible for any wrong account details.<br>3.7 If any fraud is detected, the withdrawal will be cancelled and the account will be permanently banned.</p>
+<p>3.1 JazzCash: minimum Rs. 7,000 and maximum Rs. 10,000 per request. Binance: minimum 25 USDT and maximum 30 USDT per request.<br>3.2 You can request a withdrawal only when your balance reaches the minimum amount for the selected method.<br>3.3 Every request starts as "Pending". After verification it changes to "Approving", and once the payment has been sent it changes to "Approved".<br>3.4 Payments are processed within 24 to 72 working hours after verification.<br>3.5 Withdrawals are supported only on JazzCash and Binance accounts provided by the user. The user is responsible for any wrong account details.<br>3.6 If any fraud is detected, the withdrawal will be cancelled and the account will be permanently banned.</p>
 <h2>4. Fraud & Fair Use Policy - Most Important</h2>
 <p>4.1 Using a VPN, proxy, fake GPS, emulator, auto clicker, bot, multiple devices or fake referrals is strictly prohibited.<br>4.2 If you complete fake tasks, fake installs or commit ad fraud, your account will be banned without warning and your balance will be set to zero.<br>4.3 Self-referral, fake referrals and referral farming are considered fraud.<br>4.4 We use an automated fraud detection system. The decision of the system is final.</p>
 <h2>5. Account Termination</h2>
@@ -918,13 +985,13 @@ function go(p){
   document.getElementById(p).style.display="block";updateBalanceDisplay();
   if(p==='invite')renderInvitePage();
   if(p==='withdraw')renderWithdrawHistory();
-  if(p==='convert')fetchLiveRate();
-  if(p==='home'){document.getElementById('homeUsername').innerText=username||userEmail;}
+  if(p==='convert'){fetchLiveRate();calculateConvert();}
+  if(p==='home'){document.getElementById('homeUsername').innerText=username||userEmail;loadOfferwall();}
 }
 function updateBalanceDisplay(){
-  document.getElementById("balance").innerText=BAL_BHN.toFixed(0);
-  document.getElementById("bal2").innerText=BAL_PKR.toFixed(0);
-  document.getElementById("bal2USD").innerText=BAL_USD.toFixed(2);
+  document.getElementById("balance").innerText=Number(BAL_BHN.toFixed(2));
+  document.getElementById("bal2").innerText=Number(BAL_PKR.toFixed(2));
+  document.getElementById("bal2USD").innerText=Number(BAL_USD.toFixed(2));
   updateWithdrawState();
 }
 function renderInvitePage(){
@@ -954,30 +1021,15 @@ function handleTierClick(required,reward){
     });
   }else if(!claimedTiers[required]){shareApp();}
 }
-function convertNow(){
-  let bhn=parseFloat(document.getElementById("bhnAmount").value)||0;
-  let target=document.getElementById("convertTarget").value;
-  let out=parseFloat(document.getElementById("convertAmount").value)||0;
-  if(bhn<=0){alert("Enter a valid BHN amount");return;}
-  if(bhn>BAL_BHN){alert("Insufficient BHN: "+BAL_BHN);return;}
-  showLoader();BAL_BHN-=bhn;
-  let updateObj={balanceBHN:BAL_BHN};
-  if(target==='USD'){BAL_USD+=out;updateObj.balanceUSD=BAL_USD;}
-  else{BAL_PKR+=out;updateObj.balancePKR=BAL_PKR;}
-  firebase.database().ref("users/"+uid).update(updateObj).then(()=>{
-    hideLoader();alert(`✅ ${bhn} BHN → ${out.toFixed(2)} ${target}`);updateBalanceDisplay();document.getElementById("bhnAmount").value="100";calculateConvert();
-  });
-}
 function changeWithdrawFields(){
   let method=document.getElementById("method").value,html='';
-  if(method==='Binance')html=`<input id="amount" type="number" placeholder="Amount - 25 to 30 USD"><input id="acc" placeholder="Binance Email or UID"><input id="phone" placeholder="Phone Number">`;
+  if(method==='Binance')html=`<input id="amount" type="number" placeholder="Amount - 25 to 30 USDT"><input id="acc" placeholder="Binance Email or UID"><input id="phone" placeholder="Phone Number">`;
   else if(method==='JazzCash')html=`<input id="amount" type="number" placeholder="Amount - 7000 to 10000 PKR"><input id="acc" placeholder="JazzCash Account Number">`;
   else html=`<input id="amount" type="number" placeholder="Amount"><input id="acc" placeholder="Account Number">`;
   document.getElementById("withdrawFields").innerHTML=html;
 }
 function withdraw(){
   let msgEl=document.getElementById("msg");
-  if(!isSunday()){msgEl.innerText="Withdrawal is open only on Sunday";return;}
   showLoader();
   setTimeout(()=>{
     let amt=parseFloat(document.getElementById("amount").value),m=document.getElementById("method").value;
@@ -986,9 +1038,9 @@ function withdraw(){
     if(!amt||!accv){hideLoader();msgEl.innerText="Fill all fields";return;}
     let isBin=(m==='Binance');
     if(isBin){
-      if(amt<MIN_USD){hideLoader();msgEl.innerText="Minimum "+MIN_USD+" USD";return;}
-      if(amt>MAX_USD){hideLoader();msgEl.innerText="Maximum "+MAX_USD+" USD";return;}
-      if(amt>BAL_USD){hideLoader();msgEl.innerText="Insufficient USD";return;}
+      if(amt<MIN_USD){hideLoader();msgEl.innerText="Minimum "+MIN_USD+" USDT";return;}
+      if(amt>MAX_USD){hideLoader();msgEl.innerText="Maximum "+MAX_USD+" USDT";return;}
+      if(amt>BAL_USD){hideLoader();msgEl.innerText="Insufficient USDT";return;}
     }else{
       if(amt<MIN_PKR){hideLoader();msgEl.innerText="Minimum "+MIN_PKR+" PKR";return;}
       if(amt>MAX_PKR){hideLoader();msgEl.innerText="Maximum "+MAX_PKR+" PKR";return;}
@@ -1021,7 +1073,7 @@ function normalizeHistory(v){
 function renderWithdrawHistory(){
   let html='';
   withdrawHistory.forEach(w=>{
-    let color=w.status==='Pending'?'orange':w.status==='Approving'?'#60a5fa':(w.status==='Approved'||w.status==='Success')?'#22c55e':'#ef4444',currency=w.method==='Binance'?'USD':'PKR';
+    let color=w.status==='Pending'?'orange':w.status==='Approving'?'#60a5fa':(w.status==='Approved'||w.status==='Success')?'#22c55e':'#ef4444',currency=w.method==='Binance'?'USDT':'PKR';
     html+=`<div class="wcard"><b>💸 Withdraw Request</b><br>Amount: ${w.amount} ${currency}<br>Method: ${w.method}<br>Account: ${w.account}${w.phone?'<br>Phone: '+w.phone:''}<br>Date: ${w.date}<br><span style="color:${color}">Status: ${w.status}</span></div>`;
   });
   document.getElementById("history").innerHTML=html||'<p style="color:#c9b8f5;">No requests yet</p>';
