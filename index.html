@@ -6,173 +6,107 @@
 <meta name="1c9283ade8fd9c191e5bdd5a58f71e0bf904d2dc" content="1c9283ade8fd9c191e5bdd5a58f71e0bf904d2dc" />
 <title>Earning App</title>
 <style>
-body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:
-  radial-gradient(circle at 20% 20%,rgba(0,255,224,.18),transparent 40%),
-  radial-gradient(circle at 80% 30%,rgba(142,45,226,.35),transparent 45%),
-  radial-gradient(circle at 50% 80%,rgba(74,0,224,.35),transparent 50%),
-  linear-gradient(135deg,#050014,#0b0025 40%,#160041 70%,#050014);
-  background-attachment:fixed;padding-bottom:80px;min-height:100vh;}
-.page{display:none;padding:20px;text-align:center;color:#eae3ff;}
+body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:radial-gradient(circle at 20% 20%,rgba(0,255,224,.18),transparent 40%),radial-gradient(circle at 80% 30%,rgba(142,45,226,.35),transparent 45%),radial-gradient(circle at 50% 80%,rgba(74,0,224,.35),transparent 50%),linear-gradient(135deg,#050014,#0b0025 40%,#160041 70%,#050014);background-attachment:fixed;padding-bottom:80px;min-height:100vh;color:#eae3ff;}
+.page{display:none;padding:20px;text-align:center;}
 input,select{width:90%;padding:12px;margin:8px;border-radius:10px;border:1px solid rgba(180,140,255,.35);background:rgba(255,255,255,.06);color:#f2eaff;}
 input::placeholder{color:rgba(230,220,255,.5);}
 select option{background:#1a0a35;color:#f2eaff;}
-input[readonly]{background:rgba(255,255,255,.03);cursor:not-allowed;}
+input[readonly]{background:rgba(255,255,255,.03);}
 button{padding:12px 20px;border:none;border-radius:20px;background:purple;color:#fff;margin-top:10px;cursor:pointer;}
-.wrapper{width:350px;margin:auto;margin-top:40px;background:linear-gradient(160deg,rgba(20,8,40,.9),rgba(10,4,30,.95));
-  border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px rgba(180,120,255,.25),0 20px 60px rgba(0,0,0,.6),0 0 40px rgba(142,45,226,.35);
-  backdrop-filter:blur(12px);color:#eee;}
-.wrapper input,.wrapper select{background:rgba(255,255,255,.06);border:1px solid rgba(180,140,255,.35);color:#f2eaff;}
-.wrapper input::placeholder{color:rgba(230,220,255,.55);}
-.wrapper input[readonly]{background:rgba(255,255,255,.03);}
-.wrapper button{background:linear-gradient(135deg,#00e0c6,#8e2de2 55%,#4a00e0);box-shadow:0 6px 20px rgba(142,45,226,.5);font-weight:bold;letter-spacing:.3px;}
-.wrapper p{color:rgba(230,225,255,.75);}
-.wrapper .link,.wrapper span[style*="color:purple"]{color:#8ff7dd!important;}
-.top{background:linear-gradient(135deg,rgba(0,224,198,.15),rgba(142,45,226,.25));color:#fff;padding:28px 20px;text-align:center;
-  border-bottom:1px solid rgba(180,140,255,.25);}
-.top h2{margin:0;letter-spacing:1px;text-shadow:0 0 18px rgba(142,45,226,.8),0 0 6px rgba(0,224,198,.6);}
-.homebox{background:linear-gradient(165deg,rgba(28,10,55,.85),rgba(12,4,28,.9));border-radius:25px;padding:20px;
-  box-shadow:0 10px 40px rgba(0,0,0,.5),0 0 0 1px rgba(180,120,255,.25),0 0 40px rgba(142,45,226,.2);
-  backdrop-filter:blur(14px);color:#eae3ff;}
-.wcard{background:rgba(255,255,255,.06);border:1px solid rgba(180,140,255,.2);border-radius:12px;padding:10px;margin-top:10px;text-align:left;color:#eae3ff;}
-.nav{position:fixed;bottom:0;width:100%;background:linear-gradient(180deg,rgba(20,8,42,.92),rgba(8,2,20,.97));
-  backdrop-filter:blur(14px);display:flex;justify-content:space-around;padding:10px 0;box-shadow:0 -3px 20px rgba(0,0,0,.5),0 -1px 0 rgba(180,140,255,.25);z-index:99;}
+button:disabled{opacity:.5;cursor:not-allowed;}
+.wrapper{width:350px;margin:40px auto 0;background:linear-gradient(160deg,rgba(20,8,40,.9),rgba(10,4,30,.95));border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px rgba(180,120,255,.25),0 20px 60px rgba(0,0,0,.6),0 0 40px rgba(142,45,226,.35);}
+.wrapper button{background:linear-gradient(135deg,#00e0c6,#8e2de2 55%,#4a00e0);box-shadow:0 6px 20px rgba(142,45,226,.5);font-weight:bold;}
+.top{background:linear-gradient(135deg,rgba(0,224,198,.15),rgba(142,45,226,.25));padding:28px 20px;text-align:center;border-bottom:1px solid rgba(180,140,255,.25);}
+.top h2{margin:0;letter-spacing:1px;text-shadow:0 0 18px rgba(142,45,226,.8);}
+.homebox{background:linear-gradient(165deg,rgba(28,10,55,.85),rgba(12,4,28,.9));border-radius:25px;padding:20px;box-shadow:0 10px 40px rgba(0,0,0,.5),0 0 0 1px rgba(180,120,255,.25);}
+.wcard{background:rgba(255,255,255,.06);border:1px solid rgba(180,140,255,.2);border-radius:12px;padding:10px;margin-top:10px;text-align:left;}
+.nav{position:fixed;bottom:0;width:100%;background:linear-gradient(180deg,rgba(20,8,42,.92),rgba(8,2,20,.97));display:flex;justify-content:space-around;padding:10px 0;box-shadow:0 -3px 20px rgba(0,0,0,.5);z-index:99;}
 .nav button{padding:8px 10px;font-size:11px;border-radius:15px;margin:0;}
-.notify{margin-top:10px;color:green;font-weight:bold;}
-.timer{font-size:12px;color:red;margin-top:5px;}
-#loader{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);display:none;align-items:center;justify-content:center;z-index:1200;}
+#loader{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:1200;}
 .spinner{width:60px;height:60px;border:6px solid #fff;border-top:6px solid purple;border-radius:50%;animation:spin 1s linear infinite;}
-@keyframes spin{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
-.inviteTier{background:rgba(255,255,255,.06);border:1px solid rgba(180,140,255,.2);border-radius:12px;padding:15px;margin-top:10px;text-align:left;position:relative}
-.inviteTier h4{margin:0 0 5px 0;color:#eae3ff;}
-.inviteTier button{padding:8px 20px;border-radius:20px;float:right;margin-top:-35px;}
-.inviteTier button.claimed{background:#4caf50!important;cursor:not-allowed;}
-.invitedUser{font-size:14px;padding:8px;border-bottom:1px solid #eee;text-align:left;}
-.link{color:purple;cursor:pointer;text-decoration:underline;font-size:14px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.inviteTier{background:rgba(255,255,255,.06);border:1px solid rgba(180,140,255,.2);border-radius:12px;padding:15px;margin-top:10px;text-align:left;}
+.inviteTier h4{margin:0 0 5px;}
+.inviteTier button{padding:8px 20px;float:right;margin-top:-35px;}
+.inviteTier button.claimed{background:#4caf50;}
+.invitedUser{font-size:14px;padding:8px;border-bottom:1px solid rgba(180,140,255,.2);text-align:left;}
+.link{color:#8ff7dd;cursor:pointer;text-decoration:underline;font-size:14px;}
 .menu-btn{position:absolute;top:15px;left:15px;font-size:28px;color:#fff;cursor:pointer;z-index:100;}
-.sidebar{position:fixed;top:0;left:-300px;width:280px;height:100%;background:linear-gradient(165deg,rgba(23,10,48,.78),rgba(10,3,24,.88));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);transition:0.3s;z-index:200;box-shadow:2px 0 30px rgba(0,0,0,0.6),inset -1px 0 0 rgba(180,140,255,.25);color:#eae3ff;overflow-y:auto;}
+.sidebar{position:fixed;top:0;left:-300px;width:280px;height:100%;background:linear-gradient(165deg,rgba(23,10,48,.95),rgba(10,3,24,.97));transition:.3s;z-index:200;overflow-y:auto;}
 .sidebar.active{left:0;}
-.sidebar-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);display:none;z-index:199;}
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:199;}
 .sidebar-overlay.active{display:block;}
-.sidebar-header{background:linear-gradient(135deg,rgba(142,45,226,.85),rgba(74,0,224,.85));padding:20px;text-align:center;color:#fff;}
+.sidebar-header{background:linear-gradient(135deg,rgba(142,45,226,.85),rgba(74,0,224,.85));padding:20px;text-align:center;}
 .sidebar-avatar{width:60px;height:60px;border-radius:50%;background:#fff;color:#8e2de2;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:bold;margin:0 auto 10px;overflow:hidden;}
 .sidebar-email{font-size:14px;word-break:break-all;}
-.sidebar-menu{padding:10px 0;}
-.sidebar-item{padding:15px 20px;border-bottom:1px solid rgba(180,140,255,.15);cursor:pointer;display:flex;align-items:center;color:#eae3ff;}
-.sidebar-item:hover{background:rgba(180,140,255,.1);}
+.sidebar-item{padding:15px 20px;border-bottom:1px solid rgba(180,140,255,.15);cursor:pointer;}
 .sub-menu{display:none;padding-left:40px;background:rgba(0,0,0,.2);}
 .sub-menu.active{display:block;}
-.close-btn{position:absolute;top:10px;right:15px;font-size:30px;color:#fff;cursor:pointer;}
-.live-badge{background:#10b981;color:#fff;font-size:10px;padding:2px 6px;border-radius:10px;margin-left:5px;}
+.close-btn{position:absolute;top:10px;right:15px;font-size:30px;cursor:pointer;}
 .profile-pic-wrap{position:relative;width:60px;height:60px;margin:0 auto 8px;}
-.profile-pic-edit{position:absolute;bottom:0;right:0;background:#8e2de2;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;cursor:pointer;}
+.profile-pic-edit{position:absolute;bottom:0;right:0;background:#8e2de2;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:11px;cursor:pointer;}
 #profilePicInput{display:none;}
-.bhn-icon{width:22px;height:22px;vertical-align:middle;border-radius:50%;margin-right:4px;}
-.bhn-icon-sm{width:16px;height:16px;vertical-align:middle;border-radius:50%;margin-right:3px;}
+.bhn-icon{width:26px;height:26px;border-radius:50%;}
 .bhn-balance{display:flex;align-items:center;justify-content:center;gap:8px;}
-
-/* SPLASH SCREEN */
-#splash{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  background:
-    radial-gradient(circle at 50% 40%,rgba(255,196,60,.20),transparent 55%),
-    radial-gradient(circle at 20% 20%,rgba(0,255,224,.12),transparent 40%),
-    radial-gradient(circle at 80% 30%,rgba(142,45,226,.30),transparent 45%),
-    linear-gradient(135deg,#050014,#0b0025 40%,#160041 70%,#050014);}
+#splash{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,rgba(255,196,60,.2),transparent 55%),linear-gradient(135deg,#050014,#0b0025 40%,#160041 70%,#050014);}
 #splash.fade-out{animation:splashOut .5s ease forwards;}
 @keyframes splashOut{to{opacity:0;visibility:hidden;}}
-.splash-logo-wrap{position:relative;width:150px;height:150px;display:flex;align-items:center;justify-content:center;}
-.splash-ring{position:absolute;border:2px solid rgba(255,196,60,.45);border-radius:50%;width:70px;height:70px;
-  animation:ringExpand 1.8s ease-out infinite;}
+.splash-logo-wrap{position:relative;width:170px;height:170px;display:flex;align-items:center;justify-content:center;}
+.splash-ring{position:absolute;border:2px solid rgba(255,196,60,.45);border-radius:50%;width:110px;height:110px;animation:ringExpand 1.8s ease-out infinite;}
 .splash-ring.r2{animation-delay:.6s;}
 .splash-ring.r3{animation-delay:1.2s;}
-@keyframes ringExpand{0%{width:70px;height:70px;opacity:.9;border-width:2.5px;}100%{width:230px;height:230px;opacity:0;border-width:.5px;}}
-.splash-glow{position:absolute;width:120px;height:120px;border-radius:50%;
-  background:radial-gradient(circle,rgba(255,196,60,.55),transparent 70%);
-  animation:glowPulse 1.6s ease-in-out infinite;}
-@keyframes glowPulse{0%,100%{transform:scale(.85);opacity:.55;}50%{transform:scale(1.2);opacity:1;}}
-.splash-logo{width:88px;height:88px;border-radius:50%;position:relative;z-index:2;
-  animation:logoPop .7s cubic-bezier(.34,1.56,.64,1) both,logoFloat 2.2s ease-in-out .7s infinite;
-  box-shadow:0 0 30px rgba(255,196,60,.65);}
+@keyframes ringExpand{0%{width:110px;height:110px;opacity:.9;}100%{width:250px;height:250px;opacity:0;}}
+.splash-logo{width:130px;height:130px;border-radius:50%;position:relative;z-index:2;animation:logoPop .7s cubic-bezier(.34,1.56,.64,1) both;box-shadow:0 0 35px rgba(255,196,60,.65);}
 @keyframes logoPop{0%{transform:scale(0) rotate(-40deg);opacity:0;}100%{transform:scale(1) rotate(0);opacity:1;}}
-@keyframes logoFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
-.splash-title{margin-top:26px;color:#fff;font-size:20px;font-weight:bold;letter-spacing:1.5px;opacity:0;
-  text-shadow:0 0 16px rgba(255,196,60,.6);animation:fadeInUp .6s ease .5s forwards;}
-.splash-sub{margin-top:6px;color:#c9b8f5;font-size:12px;opacity:0;animation:fadeInUp .6s ease .7s forwards;}
-@keyframes fadeInUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
-
-/* WELCOME SELECT SCREEN */
+.splash-title{margin-top:26px;font-size:20px;font-weight:bold;letter-spacing:1.5px;}
+.splash-sub{margin-top:6px;color:#c9b8f5;font-size:12px;}
 #welcomeSelect{display:none;padding:20px;}
-.welcome-wrap{width:340px;margin:50px auto 0;text-align:center;}
-.welcome-logo-top{width:76px;height:76px;border-radius:50%;box-shadow:0 0 25px rgba(255,196,60,.5);margin-bottom:16px;}
-.welcome-title{color:#fff;font-size:22px;font-weight:bold;margin-bottom:26px;text-shadow:0 0 14px rgba(142,45,226,.6);}
-.user-type-card{background:rgba(255,255,255,.06);border:1px solid rgba(180,140,255,.25);border-radius:16px;
-  padding:16px 18px;margin:0 4px 14px 4px;text-align:left;display:flex;gap:14px;align-items:center;cursor:pointer;
-  transition:transform .15s,background .15s;}
-.user-type-card:active{transform:scale(.97);background:rgba(180,140,255,.12);}
-.user-type-icon{font-size:26px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.08);
-  display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-.user-type-title{font-weight:bold;color:#f2eaff;font-size:15px;}
-.user-type-desc{font-size:12px;color:#c9b8f5;margin-top:3px;line-height:1.4;}
-.auth-top-logo{width:60px;height:60px;border-radius:50%;box-shadow:0 0 18px rgba(255,196,60,.55);margin-bottom:8px;}
-
-/* LEGAL (Terms / Privacy / Delete) */
+.welcome-wrap{width:340px;margin:40px auto 0;text-align:center;}
+.welcome-logo-top{width:110px;height:110px;border-radius:50%;box-shadow:0 0 25px rgba(255,196,60,.5);margin-bottom:16px;}
+.welcome-title{font-size:22px;font-weight:bold;margin-bottom:26px;}
+.user-type-card{background:rgba(255,255,255,.06);border:1px solid rgba(180,140,255,.25);border-radius:16px;padding:16px 18px;margin:0 4px 14px;text-align:left;display:flex;gap:14px;align-items:center;cursor:pointer;}
+.user-type-icon{font-size:26px;}
+.user-type-desc{font-size:12px;color:#c9b8f5;margin-top:3px;}
+.auth-top-logo{width:80px;height:80px;border-radius:50%;margin-bottom:8px;}
 .legal-modal{position:fixed;inset:0;background:#0f0a1e;z-index:1100;display:none;flex-direction:column;}
 .legal-modal.open{display:flex;}
-.legal-header{display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;font-weight:800;}
-.legal-header button{margin:0;background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4);padding:8px 14px;border-radius:10px;font-weight:700;}
-.legal-body{flex:1;overflow-y:auto;padding:18px;background:#1a1033;color:#e9d5ff;line-height:1.75;font-size:14px;text-align:left;}
+.legal-header{display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(135deg,#7c3aed,#a855f7);font-weight:800;}
+.legal-header button{margin:0;background:rgba(255,255,255,.2);}
+.legal-body{flex:1;overflow-y:auto;padding:18px;background:#1a1033;line-height:1.75;font-size:14px;}
 .legal-body h2{color:#c084fc;font-size:17px;margin:18px 0 6px;}
-.legal-body p{margin:0 0 10px;}
-.legal-body b{color:#fff;}
-.legal-footer{padding:12px;text-align:center;background:#1a1033;border-top:1px solid #3b2a6b;}
-.legal-footer button{margin:0;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;border:none;padding:13px 22px;border-radius:12px;font-weight:800;width:92%;}
-.footer-links{text-align:center;padding:14px 6px 18px;font-size:12px;color:#a78bfa;}
-.footer-links a{color:#c084fc;text-decoration:none;margin:0 4px;font-weight:600;cursor:pointer;}
-
-/* MENU PAGES (transparent + premium) */
-.mpage{position:fixed;inset:0;z-index:1050;display:none;flex-direction:column;background:linear-gradient(160deg,rgba(15,6,38,.70),rgba(8,2,22,.88));backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);color:#eae3ff;overflow-y:auto;}
+.legal-footer{padding:12px;text-align:center;background:#1a1033;}
+.legal-footer button{margin:0;width:92%;background:linear-gradient(135deg,#7c3aed,#a855f7);}
+.footer-links{text-align:center;padding:14px 6px 18px;font-size:12px;}
+.footer-links a{color:#c084fc;margin:0 4px;font-weight:600;cursor:pointer;}
+.mpage{position:fixed;inset:0;z-index:1050;display:none;flex-direction:column;background:linear-gradient(160deg,#130833,#08021a);overflow-y:auto;}
 .mpage.open{display:flex;}
-.mp-head{display:flex;align-items:center;gap:12px;padding:16px;font-weight:800;font-size:17px;color:#fff;}
-.mp-head .mp-back{margin:0;padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);font-size:16px;}
-.mp-card{margin:10px auto 16px;width:calc(100% - 32px);max-width:420px;box-sizing:border-box;background:rgba(255,255,255,.07);border:1px solid rgba(180,140,255,.28);border-radius:22px;padding:22px;box-shadow:0 10px 40px rgba(0,0,0,.4),0 0 30px rgba(142,45,226,.2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);text-align:left;}
+.mp-head{display:flex;align-items:center;gap:12px;padding:16px;font-weight:800;font-size:17px;}
+.mp-head .mp-back{margin:0;padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.12);}
+.mp-card{margin:10px auto 16px;width:calc(100% - 32px);max-width:420px;box-sizing:border-box;background:rgba(255,255,255,.07);border:1px solid rgba(180,140,255,.28);border-radius:22px;padding:22px;}
 .mp-icon{font-size:34px;text-align:center;}
-.mp-title{font-size:21px;font-weight:800;text-align:center;margin:6px 0 12px;color:#fff;text-shadow:0 0 16px rgba(142,45,226,.8);}
+.mp-title{font-size:21px;font-weight:800;text-align:center;margin:6px 0 12px;}
 .mp-card label{display:block;font-size:12px;color:#c9b8f5;margin:12px 0 0 4px;}
-.mp-card input{width:100%;box-sizing:border-box;margin:6px 0 2px;color-scheme:dark;}
-.mp-btn{width:100%;margin-top:16px;padding:14px;border-radius:14px;font-weight:800;font-size:15px;background:linear-gradient(135deg,#00e0c6,#8e2de2 55%,#4a00e0);box-shadow:0 6px 20px rgba(142,45,226,.5);}
+.mp-card input,.mp-card select{width:100%;box-sizing:border-box;margin:6px 0 2px;color-scheme:dark;}
+.mp-btn{width:100%;margin-top:16px;padding:14px;border-radius:14px;font-weight:800;font-size:15px;background:linear-gradient(135deg,#00e0c6,#8e2de2 55%,#4a00e0);}
 a.mp-btn{display:block;box-sizing:border-box;text-align:center;color:#fff;text-decoration:none;}
-.mp-btn.danger{background:linear-gradient(135deg,#ef4444,#b91c1c);box-shadow:0 6px 20px rgba(239,68,68,.4);}
-.mp-warn{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.45);color:#fecaca;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5;margin-top:12px;}
 .mp-msg{color:#fca5a5;font-size:13px;min-height:16px;margin:8px 0 0;}
-button:disabled{opacity:.5;cursor:not-allowed;}
 .cv-row{display:flex;align-items:center;border:1px solid rgba(180,140,255,.3);border-radius:10px;padding:6px 8px;gap:6px;}
-.cv-row input{border:none;flex:1;min-width:0;width:auto;font-size:22px;font-weight:bold;margin:0;padding:6px;outline:none;background:transparent;color:#f2eaff;}
+.cv-row input{border:none;flex:1;min-width:0;width:auto;font-size:22px;font-weight:bold;margin:0;padding:6px;background:transparent;}
 .cv-row select{width:auto;margin:0;padding:8px;font-weight:bold;}
-.cv-swap{display:block;margin:8px auto;padding:6px 16px;border-radius:50%;font-size:18px;background:rgba(255,255,255,.12);}
+.cv-swap{display:block;margin:8px auto;border-radius:50%;font-size:18px;background:rgba(255,255,255,.12);}
 .pp-wrap{position:relative;width:96px;height:96px;margin:4px auto 10px;}
-.pp-circle{width:96px;height:96px;border-radius:50%;background:#8e2de2;color:#fff;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:bold;overflow:hidden;box-shadow:0 0 24px rgba(142,45,226,.6);}
+.pp-circle{width:96px;height:96px;border-radius:50%;background:#8e2de2;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:bold;overflow:hidden;}
 .pp-edit{position:absolute;bottom:2px;right:2px;background:#00b8a5;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer;}
-
-/* HOME: WhatsApp + Support */
-.wa-card{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,rgba(37,211,102,.18),rgba(142,45,226,.15));border:1px solid rgba(37,211,102,.4);border-radius:16px;padding:12px 14px;margin-top:14px;text-align:left;}
-.wa-ico{width:44px;height:44px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
-.wa-txt{flex:1;}
-.wa-txt b{display:block;font-size:15px;color:#fff;}
-.wa-txt small{color:#c9b8f5;font-size:12px;}
-.wa-follow{margin:0;padding:9px 18px;border-radius:20px;background:#25d366;color:#fff;font-weight:bold;}
-.sup-card{margin-top:14px;text-align:center;cursor:pointer;background:rgba(255,255,255,.06);border:1px solid rgba(180,140,255,.25);border-radius:16px;padding:14px;}
-.sup-card svg{display:block;margin:0 auto 6px;}
-.sup-no{font-weight:bold;color:#8ff7dd;font-size:15px;}
-.sup-sub{font-size:11px;color:#c9b8f5;margin-top:2px;}
+.wa-card{display:flex;align-items:center;gap:12px;background:rgba(37,211,102,.15);border:1px solid rgba(37,211,102,.4);border-radius:16px;padding:12px 14px;margin-top:14px;text-align:left;}
+.wa-follow{margin:0 0 0 auto;background:#25d366;font-weight:bold;}
+.sup-card{margin-top:14px;cursor:pointer;background:rgba(255,255,255,.06);border:1px solid rgba(180,140,255,.25);border-radius:16px;padding:14px;}
 </style>
 </head>
 <body>
 
 <div id="splash">
   <div class="splash-logo-wrap">
-    <div class="splash-ring"></div>
-    <div class="splash-ring r2"></div>
-    <div class="splash-ring r3"></div>
-    <div class="splash-glow"></div>
+    <div class="splash-ring"></div><div class="splash-ring r2"></div><div class="splash-ring r3"></div>
     <img data-logo class="splash-logo" alt="BHN">
   </div>
   <div class="splash-title">EARNING APP</div>
@@ -185,56 +119,66 @@ button:disabled{opacity:.5;cursor:not-allowed;}
     <div class="welcome-title">Tell us about yourself!</div>
     <div class="user-type-card" onclick="startAsNew()">
       <div class="user-type-icon">🆕</div>
-      <div>
-        <div class="user-type-title">I'm a New User</div>
-        <div class="user-type-desc">First time here — create your account and start earning BHN coin.</div>
-      </div>
+      <div><b>I'm a New User</b><div class="user-type-desc">First time here — create your account and start earning BHN coin.</div></div>
     </div>
     <div class="user-type-card" onclick="startAsOld()">
       <div class="user-type-icon">👤</div>
-      <div>
-        <div class="user-type-title">I'm an Old User</div>
-        <div class="user-type-desc">Already have an account — log in to continue earning.</div>
-      </div>
+      <div><b>I'm an Old User</b><div class="user-type-desc">Already have an account — log in to continue earning.</div></div>
     </div>
     <div class="footer-links">
-      <a onclick="openLegal('terms')">Terms & Conditions</a> |
-      <a onclick="openLegal('privacy')">Privacy Policy</a> |
-      <a onclick="openLegal('delete')">Delete Account</a>
+      <a onclick="openLegal('terms')">Terms & Conditions</a> | <a onclick="openLegal('privacy')">Privacy Policy</a> | <a onclick="openLegal('delete')">Delete Account</a>
     </div>
   </div>
 </div>
 
 <div id="loader"><div class="spinner"></div></div>
 
-<!-- Legal Full-Screen Window (in-app) -->
 <div id="legalModal" class="legal-modal">
-  <div class="legal-header">
-    <button onclick="closeLegal()">← Back</button>
-    <span id="legalTitle">Terms & Conditions</span>
-  </div>
+  <div class="legal-header"><button onclick="closeLegal()">← Back</button><span id="legalTitle"></span></div>
   <div class="legal-body" id="legalBody"></div>
   <div class="legal-footer"><button onclick="closeLegal()">Back to App</button></div>
 </div>
 
-<!-- ===== MENU PAGE: Change Password ===== -->
+<!-- Complete Profile (sirf naye users) -->
+<div id="completePage" class="mpage">
+  <div class="mp-card">
+    <div class="mp-icon">📝</div>
+    <div class="mp-title">Complete Your Profile</div>
+    <label>Country</label>
+    <select id="cpCountry">
+      <option value="">Select country</option>
+      <option>Pakistan</option><option>India</option><option>Bangladesh</option><option>Nepal</option><option>Sri Lanka</option><option>Afghanistan</option><option>Saudi Arabia</option><option>United Arab Emirates</option><option>United Kingdom</option><option>United States</option><option>Other</option>
+    </select>
+    <label>First name</label><input id="cpFirst" placeholder="First name">
+    <label>Last name</label><input id="cpLast" placeholder="Last name">
+    <label>Phone number</label><input id="cpPhone" type="tel" placeholder="Phone number">
+    <p id="cpMsg" class="mp-msg"></p>
+    <button class="mp-btn" onclick="completeProfile()">OK</button>
+  </div>
+</div>
+
+<div id="successPage" class="mpage" style="justify-content:center;">
+  <div class="mp-card" style="text-align:center;">
+    <div class="mp-icon">✅</div>
+    <div class="mp-title">Successful!</div>
+    <p>Aap ki profile complete ho gayi.</p>
+    <button class="mp-btn" onclick="closeMPage('successPage');openMPage('tipPage')">Continue</button>
+  </div>
+</div>
+
 <div id="pwPage" class="mpage">
   <div class="mp-head"><button class="mp-back" onclick="closeMPage('pwPage')">←</button><span>Security</span></div>
   <div class="mp-card">
     <div class="mp-icon">🔐</div>
     <div class="mp-title">Change Your Password</div>
-    <label>Enter your current password</label>
-    <input id="curPw" type="password" placeholder="Current password">
-    <label>Enter new password</label>
-    <input id="newPw" type="password" placeholder="New password (min 6 characters)">
-    <label>Confirm new password</label>
-    <input id="confPw" type="password" placeholder="Confirm new password">
+    <label>Current password</label><input id="curPw" type="password">
+    <label>New password</label><input id="newPw" type="password" placeholder="Min 6 characters">
+    <label>Confirm new password</label><input id="confPw" type="password">
     <p id="pwMsg" class="mp-msg"></p>
     <button class="mp-btn" onclick="changePasswordNow()">Confirm Password</button>
   </div>
 </div>
 
-<!-- ===== MENU PAGE: Profile ===== -->
 <div id="profilePage" class="mpage">
   <div class="mp-head"><button class="mp-back" onclick="closeMPage('profilePage')">←</button><span>My Profile</span></div>
   <div class="mp-card">
@@ -242,49 +186,40 @@ button:disabled{opacity:.5;cursor:not-allowed;}
       <div id="profilePagePic" class="pp-circle">U</div>
       <div class="pp-edit" onclick="document.getElementById('profilePicInput').click()">✏️</div>
     </div>
-    <div class="mp-title">Your Profile</div>
-    <label>Account Gmail</label>
-    <input id="pfEmail" readonly>
-    <label>Username</label>
-    <input id="pfName" placeholder="Username">
-    <label>Enter your birthday</label>
-    <input id="pfBirth" type="date">
-    <label>Phone number</label>
-    <input id="pfPhone" type="tel" placeholder="Phone number">
-    <label>Address</label>
-    <input id="pfAddress" placeholder="Address">
+    <label>Account Gmail</label><input id="pfEmail" readonly>
+    <label>Username</label><input id="pfName">
+    <label>Birthday</label><input id="pfBirth" type="date">
+    <label>Phone number</label><input id="pfPhone" type="tel">
+    <label>Address</label><input id="pfAddress">
     <p id="pfMsg" class="mp-msg"></p>
     <button class="mp-btn" onclick="saveProfile()">Save Profile</button>
   </div>
 </div>
 
-<!-- ===== WELCOME POPUP (after login / register) ===== -->
 <div id="tipPage" class="mpage" style="justify-content:center;">
   <div class="mp-card" style="text-align:center;">
     <div class="mp-icon">💰</div>
     <div class="mp-title">How to Earn?</div>
-    <p style="font-size:14px;line-height:1.7;color:#eae3ff;margin:0 0 8px;">To learn how to earn, please follow our WhatsApp channel. You will get all the details there.</p>
-    <p style="font-size:15px;line-height:1.9;color:#c9b8f5;margin:0 0 6px;direction:rtl;">پیسے کمانے کا طریقہ جاننے کے لیے ہمارا واٹس ایپ چینل فالو کریں۔ تمام تفصیلات آپ کو وہاں مل جائیں گی۔</p>
-    <button class="mp-btn" style="background:#25d366;box-shadow:none;" onclick="closeMPage('tipPage');openChannel()">💬 Follow WhatsApp Channel</button>
-    <button class="mp-btn" style="background:rgba(255,255,255,.12);box-shadow:none;border:1px solid rgba(255,255,255,.3);" onclick="closeMPage('tipPage')">Got it</button>
+    <p>To learn how to earn, please follow our WhatsApp channel. You will get all the details there.</p>
+    <p dir="rtl">پیسے کمانے کا طریقہ جاننے کے لیے ہمارا واٹس ایپ چینل فالو کریں۔ تمام تفصیلات آپ کو وہاں مل جائیں گی۔</p>
+    <button class="mp-btn" style="background:#25d366;" onclick="closeMPage('tipPage');openChannel()">💬 Follow WhatsApp Channel</button>
+    <button class="mp-btn" style="background:rgba(255,255,255,.12);" onclick="closeMPage('tipPage')">Got it</button>
   </div>
 </div>
 
-<!-- ===== LINK SHEET (WhatsApp / Gmail) ===== -->
-<div id="linkPage" class="mpage" style="justify-content:center;" onclick="if(event.target===this)closeMPage('linkPage')">
+<div id="linkPage" class="mpage" style="justify-content:center;">
   <div class="mp-card" style="text-align:center;">
     <div class="mp-icon" id="linkIcon">🔗</div>
     <div class="mp-title" id="linkTitle">Link</div>
-    <div id="linkShown" style="font-size:13px;color:#c9b8f5;word-break:break-all;margin-bottom:6px;"></div>
+    <div id="linkShown" style="font-size:13px;color:#c9b8f5;word-break:break-all;"></div>
     <a id="linkOpen" class="mp-btn" href="#" target="_blank" rel="noopener">Open</a>
-    <button class="mp-btn" style="background:rgba(255,255,255,.12);box-shadow:none;border:1px solid rgba(255,255,255,.3);" onclick="copyLink()">Copy</button>
-    <p id="linkMsg" class="mp-msg" style="text-align:center;"></p>
-    <button class="mp-btn" style="background:transparent;box-shadow:none;margin-top:4px;" onclick="closeMPage('linkPage')">Close</button>
+    <button class="mp-btn" style="background:rgba(255,255,255,.12);" onclick="copyLink()">Copy</button>
+    <p id="linkMsg" class="mp-msg"></p>
+    <button class="mp-btn" style="background:transparent;" onclick="closeMPage('linkPage')">Close</button>
   </div>
 </div>
 
 <div class="sidebar-overlay" id="overlay" onclick="closeSidebar()"></div>
-
 <div class="sidebar" id="sidebar">
   <div class="sidebar-header">
     <span class="close-btn" onclick="closeSidebar()">×</span>
@@ -293,38 +228,33 @@ button:disabled{opacity:.5;cursor:not-allowed;}
       <div class="profile-pic-edit" onclick="document.getElementById('profilePicInput').click()">✏️</div>
       <input type="file" id="profilePicInput" accept="image/*" onchange="changeProfilePic(event)">
     </div>
-    <div class="sidebar-email" id="userEmail">user@gmail.com</div>
+    <div class="sidebar-email" id="userEmail"></div>
   </div>
-  <div class="sidebar-menu">
-    <div class="sidebar-item" onclick="toggleSubMenu('profileSub')">👤 Profile</div>
-    <div class="sub-menu" id="profileSub">
-      <div class="sidebar-item" onclick="openProfilePage()">View Profile</div>
-      <div class="sidebar-item" onclick="openMPage('pwPage')">Change Password</div>
-    </div>
-    <div class="sidebar-item" onclick="openLegal('privacy')">📄 Privacy Policy</div>
-    <div class="sidebar-item" onclick="openLegal('terms')">📜 Terms & Conditions</div>
-    <div class="sidebar-item" onclick="toggleSubMenu('contactSub')">📞 Contact Us</div>
-    <div class="sub-menu" id="contactSub">
-      <div class="sidebar-item" onclick="openSupport()">📧 Gmail Support</div>
-      <div class="sidebar-item" onclick="openChannel()">💬 WhatsApp Channel</div>
-    </div>
-    <div class="sidebar-item" onclick="openLegal('delete')" style="color:#fca5a5;">🗑️ Delete Account</div>
-    <div class="sidebar-item" onclick="logout()" style="color:red;">🚪 Logout</div>
+  <div class="sidebar-item" onclick="toggleSubMenu('profileSub')">👤 Profile</div>
+  <div class="sub-menu" id="profileSub">
+    <div class="sidebar-item" onclick="openProfilePage()">View Profile</div>
+    <div class="sidebar-item" onclick="openMPage('pwPage')">Change Password</div>
   </div>
+  <div class="sidebar-item" onclick="openLegal('privacy')">📄 Privacy Policy</div>
+  <div class="sidebar-item" onclick="openLegal('terms')">📜 Terms & Conditions</div>
+  <div class="sidebar-item" onclick="toggleSubMenu('contactSub')">📞 Contact Us</div>
+  <div class="sub-menu" id="contactSub">
+    <div class="sidebar-item" onclick="openSupport()">📧 Gmail Support</div>
+    <div class="sidebar-item" onclick="openChannel()">💬 WhatsApp Channel</div>
+  </div>
+  <div class="sidebar-item" onclick="openLegal('delete')" style="color:#fca5a5;">🗑️ Delete Account</div>
+  <div class="sidebar-item" onclick="logout()" style="color:red;">🚪 Logout</div>
 </div>
 
 <div id="auth" class="wrapper" style="display:none;">
-  <div class="top">
-    <img data-logo class="auth-top-logo" alt="BHN">
-    <h2 id="authHeading">Welcome to Earning App</h2>
-  </div>
-  <div style="padding:20px">
+  <div class="top"><img data-logo class="auth-top-logo" alt="BHN"><h2 id="authHeading">Welcome to Earning App</h2></div>
+  <div style="padding:20px;text-align:center;">
     <div id="login">
       <input id="loginEmail" placeholder="Email">
       <input id="loginPass" type="password" placeholder="Password">
       <button onclick="login()">Login</button>
       <p><span class="link" onclick="showForgot()">Forgot Password?</span></p>
-      <p>Don't have account? <span onclick="showSignup()" style="color:purple;cursor:pointer"> Register </span></p>
+      <p>Don't have account? <span class="link" onclick="showSignup()">Register</span></p>
       <p id="loginErr" style="color:red"></p>
     </div>
     <div id="signup" style="display:none">
@@ -333,100 +263,58 @@ button:disabled{opacity:.5;cursor:not-allowed;}
       <input id="pass" type="password" placeholder="Password">
       <input id="refInput" placeholder="Referral Code (optional)">
       <button onclick="signup()">Create Account</button>
-      <p>Already account? <span onclick="showLogin()" style="color:purple;cursor:pointer"> Login </span></p>
+      <p>Already account? <span class="link" onclick="showLogin()">Login</span></p>
       <p id="err" style="color:red"></p>
     </div>
     <div id="forgot" style="display:none">
       <input id="forgotEmail" placeholder="Enter your Email">
       <button onclick="sendResetEmail()">Send Reset Link</button>
-      <p>Remember password? <span onclick="showLogin()" style="color:purple;cursor:pointer"> Login </span></p>
+      <p>Remember password? <span class="link" onclick="showLogin()">Login</span></p>
       <p id="forgotErr" style="color:red"></p>
-      <p id="forgotSuccess" style="color:green"></p>
+      <p id="forgotSuccess" style="color:#86efac"></p>
     </div>
   </div>
   <div class="footer-links">
-    <a onclick="openLegal('terms')">Terms & Conditions</a> |
-    <a onclick="openLegal('privacy')">Privacy Policy</a> |
-    <a onclick="openLegal('delete')">Delete Account</a>
+    <a onclick="openLegal('terms')">Terms & Conditions</a> | <a onclick="openLegal('privacy')">Privacy Policy</a> | <a onclick="openLegal('delete')">Delete Account</a>
   </div>
 </div>
 
-<!-- HOME PAGE -->
 <div id="home" class="page">
   <span class="menu-btn" onclick="openSidebar()">☰</span>
   <div class="homebox">
-
-    <!-- Profile Card -->
-    <div style="background:rgba(255,255,255,.07);border:1px solid rgba(180,140,255,.25);border-radius:15px;padding:13px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;margin-bottom:15px;" onclick="openProfilePage()">
-      <div id="homeProfilePic" style="width:40px;height:40px;border-radius:50%;background:#8e2de2;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:bold;overflow:hidden;">U</div>
-      <div style="flex:1;text-align:left;">
-        <b id="homeUsername" style="font-size:14px;color:#f2eaff;display:block;">My Profile</b>
-        <span style="font-size:12px;color:#c9b8f5;">Tap to view & edit profile</span>
-      </div>
+    <div class="wcard" style="display:flex;align-items:center;gap:12px;cursor:pointer;" onclick="openProfilePage()">
+      <div id="homeProfilePic" style="width:40px;height:40px;border-radius:50%;background:#8e2de2;display:flex;align-items:center;justify-content:center;font-weight:bold;overflow:hidden;">U</div>
+      <div style="flex:1;"><b id="homeUsername" style="display:block;">My Profile</b><span style="font-size:12px;color:#c9b8f5;">Tap to view & edit profile</span></div>
       <div>✏️</div>
     </div>
-
-    <h3 style="color:#ff8a8a;margin:0;">Welcome To Earning App!</h3>
-    <h3 style="color:#f2eaff;margin-top:8px;">
-      <div class="bhn-balance">
-        <img data-logo class="bhn-icon" alt="BHN">
-        <span id="balance">0</span> BHN
-      </div>
-    </h3>
-    <div id="wallContainer" style="margin-top:12px;border-radius:15px;overflow:hidden;min-height:500px;background:rgba(255,255,255,.05);border:1px solid rgba(180,140,255,.2);display:flex;align-items:center;justify-content:center;">
-      <p style="color:#c9b8f5;font-size:14px;">🔄 Offers not configured yet.</p>
-    </div>
-
-    <p class="notify" id="notify"></p>
-
-    <!-- WhatsApp Channel -->
+    <h3 style="color:#ff8a8a;">Welcome To Earning App!</h3>
+    <h3><div class="bhn-balance"><img data-logo class="bhn-icon" alt="BHN"><span id="balance">0</span> BHN</div></h3>
+    <div id="wallContainer" style="border-radius:15px;overflow:hidden;min-height:500px;background:rgba(255,255,255,.05);"><p>🔄 Loading offers...</p></div>
     <div class="wa-card">
-      <div class="wa-ico">💬</div>
-      <div class="wa-txt">
-        <b>WhatsApp Channel</b>
-        <small>Join for updates & offers</small>
-      </div>
+      <div style="font-size:30px;">💬</div>
+      <div><b>WhatsApp Channel</b><br><small>Join for updates & offers</small></div>
       <button class="wa-follow" onclick="openChannel()">Follow</button>
     </div>
-
-    <!-- Support (robot) -->
     <div class="sup-card" onclick="openSupport()">
-      <svg viewBox="0 0 64 64" width="64" height="64">
-        <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e0c6"/><stop offset="1" stop-color="#8e2de2"/></linearGradient></defs>
-        <line x1="32" y1="7" x2="32" y2="14" stroke="#c9b8f5" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="32" cy="5" r="3.5" fill="#00e0c6"/>
-        <rect x="12" y="14" width="40" height="32" rx="10" fill="url(#rg)"/>
-        <rect x="6" y="24" width="6" height="12" rx="3" fill="#c9b8f5"/>
-        <rect x="52" y="24" width="6" height="12" rx="3" fill="#c9b8f5"/>
-        <circle cx="24" cy="30" r="5" fill="#0b0025"/>
-        <circle cx="40" cy="30" r="5" fill="#0b0025"/>
-        <circle cx="25.5" cy="28.5" r="1.8" fill="#fff"/>
-        <circle cx="41.5" cy="28.5" r="1.8" fill="#fff"/>
-        <rect x="24" y="38" width="16" height="3" rx="1.5" fill="#0b0025"/>
-        <rect x="20" y="48" width="24" height="10" rx="4" fill="url(#rg)"/>
-      </svg>
-      <div class="sup-no" id="supportMail" style="font-size:14px;word-break:break-all;"></div>
-      <div class="sup-sub">Tap to email our support team</div>
+      <div style="font-size:44px;">🤖</div>
+      <b id="supportMail" style="color:#8ff7dd;word-break:break-all;"></b><br>
+      <small>Tap to email our support team</small>
     </div>
-
-    <p style="font-size:12px;color:#a996d9;margin-top:15px">Launched by :- Prof. Bilal Hamid</p>
-
+    <p style="font-size:12px;color:#a996d9;">Launched by :- Prof. Bilal Hamid</p>
     <div class="footer-links">
-      <a onclick="openLegal('terms')">Terms & Conditions</a> |
-      <a onclick="openLegal('privacy')">Privacy Policy</a> |
-      <a onclick="openLegal('delete')">Delete Account</a>
+      <a onclick="openLegal('terms')">Terms & Conditions</a> | <a onclick="openLegal('privacy')">Privacy Policy</a> | <a onclick="openLegal('delete')">Delete Account</a>
     </div>
   </div>
 </div>
 
 <div id="invite" class="page">
   <span class="menu-btn" onclick="openSidebar()">☰</span>
-  <div class="homebox" style="margin-top:0;">
+  <div class="homebox">
     <h2 style="color:#ff8a8a">Invite & Earn</h2>
     <p style="color:#c9b8f5">Invite friends, earn instant PKR bonus!</p>
-    <div class="wcard" style="text-align:center;background:linear-gradient(45deg,#8e2de2,#ff7a7a);border:none;color:#fff;">
+    <div class="wcard" style="text-align:center;background:linear-gradient(45deg,#8e2de2,#ff7a7a);">
       <p style="margin:0;font-weight:bold;">Your Referral Code</p>
-      <h3 id="refCode" style="margin:8px 0;letter-spacing:2px;">REF----</h3>
+      <h3 id="refCode" style="letter-spacing:2px;">REF----</h3>
       <button onclick="shareApp()" style="background:#fff;color:purple;width:80%;">Share App</button>
     </div>
     <div id="inviteTiers"></div>
@@ -438,54 +326,28 @@ button:disabled{opacity:.5;cursor:not-allowed;}
 
 <div id="convert" class="page">
   <span class="menu-btn" onclick="openSidebar()">☰</span>
-  <div class="homebox" style="margin-top:0;">
+  <div class="homebox">
     <h2 style="color:#ff8a8a">Convert</h2>
     <p style="color:#c9b8f5">Convert between BHN, PKR and USDT</p>
-    <div id="rateLoading" style="color:#10b981;font-size:13px;margin-bottom:10px;">🔄 Fetching live rate...</div>
     <div class="wcard" style="padding:20px;">
-      <div style="text-align:left;">
-        <small style="color:#c9b8f5;">You send</small>
-        <div class="cv-row">
-          <input id="cvAmount" type="number" inputmode="decimal" placeholder="0" value="100" oninput="calculateConvert()">
-          <select id="cvFrom" onchange="calculateConvert()">
-            <option value="BHN" selected>BHN</option>
-            <option value="PKR">PKR</option>
-            <option value="USDT">USDT</option>
-          </select>
-        </div>
-        <div id="cvAvail" style="font-size:12px;color:#c9b8f5;margin-top:4px;"></div>
+      <small>You send</small>
+      <div class="cv-row">
+        <input id="cvAmount" type="number" step="any" inputmode="decimal" value="100" oninput="calculateConvert()">
+        <select id="cvFrom" onchange="calculateConvert()"><option value="BHN" selected>BHN</option><option value="PKR">PKR</option><option value="USDT">USDT</option></select>
       </div>
+      <div id="cvAvail" style="font-size:12px;color:#c9b8f5;"></div>
       <button class="cv-swap" onclick="swapCurrencies()">⇅</button>
-      <div style="text-align:left;margin-bottom:20px;">
-        <small style="color:#c9b8f5;">You get</small>
-        <div class="cv-row">
-          <input id="cvOut" type="text" value="0.00" readonly>
-          <select id="cvTo" onchange="calculateConvert()">
-            <option value="BHN">BHN</option>
-            <option value="PKR" selected>PKR</option>
-            <option value="USDT">USDT</option>
-          </select>
-        </div>
+      <small>You get</small>
+      <div class="cv-row">
+        <input id="cvOut" type="text" value="0" readonly>
+        <select id="cvTo" onchange="calculateConvert()"><option value="BHN">BHN</option><option value="PKR" selected>PKR</option><option value="USDT">USDT</option></select>
       </div>
-      <button onclick="convertNow()" style="width:100%;background:#10b981;border-radius:12px;font-size:16px;">Convert Now</button>
+      <button onclick="convertNow()" style="width:100%;background:#10b981;margin-top:20px;">Convert Now</button>
     </div>
-    <div class="wcard" style="text-align:left;">
-      <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
-        <span style="color:#c9b8f5;">BHN price</span>
-        <span style="font-weight:bold;">0.05 USDT <span class="live-badge">FIXED</span></span>
-      </div>
-      <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
-        <span style="color:#c9b8f5;">USDT/PKR rate</span>
-        <span id="rateText" style="font-weight:bold;">Loading... <span class="live-badge">LIVE</span></span>
-      </div>
-      <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
-        <span style="color:#c9b8f5;">Your rate</span>
-        <span id="cvRate" style="font-weight:bold;font-size:13px;">--</span>
-      </div>
-      <div style="display:flex;justify-content:space-between;margin-top:8px;">
-        <span style="color:#c9b8f5;">Last updated</span>
-        <span id="rateTime" style="font-weight:bold;font-size:12px;color:#10b981;">--</span>
-      </div>
+    <div class="wcard">
+      <p>BHN price: <b>0.05 USDT</b></p>
+      <p>USDT/PKR rate: <b>1 USDT = 270 PKR</b></p>
+      <p>Your rate: <b id="cvRate">--</b></p>
     </div>
   </div>
 </div>
@@ -494,21 +356,15 @@ button:disabled{opacity:.5;cursor:not-allowed;}
   <span class="menu-btn" onclick="openSidebar()">☰</span>
   <h2 style="color:#ff8a8a">💸 Withdraw</h2>
   <div class="homebox">
-    <div id="wdStatus" style="font-size:13px;font-weight:bold;margin:4px 0 10px;"></div>
-    <h3 style="color:#f2eaff;">Balance: <span id="bal2">0</span> PKR &nbsp;|&nbsp; <span id="bal2USD">0</span> USDT</h3>
-    <div class="wcard" style="font-size:13px;line-height:1.7;">
-      💳 JazzCash: 7,000 – 10,000 PKR<br>
-      🪙 Binance: 25 – 30 USDT
-    </div>
+    <div id="wdStatus" style="font-size:13px;font-weight:bold;"></div>
+    <h3>Balance: <span id="bal2">0</span> PKR | <span id="bal2USD">0</span> USDT</h3>
+    <div id="wdInfo" class="wcard" style="font-size:13px;line-height:1.7;"></div>
     <select id="method" onchange="changeWithdrawFields()">
       <option value="">Select Method</option>
       <option value="JazzCash">JazzCash (PKR)</option>
       <option value="Binance">Binance (USDT)</option>
     </select>
-    <div id="withdrawFields">
-      <input id="amount" type="number" placeholder="Amount">
-      <input id="acc" placeholder="Account Number">
-    </div>
+    <div id="withdrawFields"><input id="amount" type="number" placeholder="Amount"><input id="acc" placeholder="Account Number"></div>
     <button id="wdBtn" onclick="withdraw()">Request Withdraw</button>
     <p id="msg" style="color:red"></p>
     <hr><h4>History</h4>
@@ -522,562 +378,361 @@ button:disabled{opacity:.5;cursor:not-allowed;}
   <button onclick="go('convert')">💱 Convert</button>
   <button onclick="go('withdraw')">💸 Withdraw</button>
 </div>
-
+<!-- LOGO -->
 <script>
-/* LOGO: ek hi jagah (sab images isi se set hoti hain). Tukdon mein likha hai + check hota hai ke poora sahi hai */
-(function(){
-  var P=[
-  "iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAMAAABiM0N1AAAA/1BMVEXy32EQX6IrIxvqpxkKJ1amlVWkZRUeSW3Pq01XNxdgX1b+",
-  "1ioYk9XJeAb37Z5uXTALdsexiyr5996Qc0gANYdckaKdqZgPjLRQo9JHaY08QjeCMwciw/FzgntLzecCAQEzJg8pGAZNNxAYFA2v",
-  "hi9rSBHMmS1WRBdHKQivdhPvty/Ohw4HFywHN274xjRQRSyPZBb52FAIJU7VpTOMZyfWlRQ1NC4FSIiMWA6SdS91VRfTtlH+/JJt",
-  "VyoCCCrupw8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALOBIb",
-  "AAAAQHRSTlP/////////////////////////////////////////////////////////////////////////////////////73le",
-  "yQAAChxJREFUeNq9WIeWpDgSlADhyreZ2T2XkvBQmDKUN///Vxeiumd6bmd31r3jvTEFIiRFRkamYPQ3XewHz6XWmcYl1Z8Hktf4",
-  "zBhblf2k6u2y9OOr/ONA1vG8Mtc5LbrD4dAVdrlilwsL1R8CmmEpKzvusg+vqWQr2HR6Efp3A82wIRYnMiJqhRDkSxLUtkSRngks",
-  "S1i/C2jHLszuZDSMFr5gxISYEpuSCMy6YjwX0Y+BxPSyKvJoR1gK0ZXNzvJ8PJ7pDMgH1zrGgvUPgOR5etlgUHAReBkv+XGqjqRc",
-  "maqVjxuRELvolK5W298E0ivGCrXz/eh89IdZldnE48/2ahYsrlNJ0rVZ/BtAWdOkCbXTlsmTS8CxsqSLxScRd8kpG3gB8TKamUWV",
-  "8a8CZaV9BA3RWWxiJWknxDHRO8fj+7W1a5+FmCnKNkcSjIWULL5F+gCk+6pTFnsmqyRJmfgUOnW953z/n5+cPcd/+L/jbRQlEu8w",
-  "QBZ2/F0g3RcnBSkKlmmSC+HxOfecQFoqDLW2dh4fz3kYH4nSbHamWaQL2/0OkNxUhyhC2OKTpi52+Jh7rc6y1pLaanc7qYPQYIes",
-  "JURSIKZJ1Wx/CZTeXRVAaJsEIT45c+60OrAktVfSlnW8qqDF5c3nXMyIjinNBJ3uX/X0DnRsqlyeZ0IllLGds17nGVahnL3HnZ+9",
-  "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"
-  ];
-  var B=P.join("");
-  function sum(x){var h=0;for(var i=0;i<x.length;i++){h=(h*31+x.charCodeAt(i))>>>0;}return h;}
-  var LOGO="data:image/png;base64,"+B;
-  if(B.length!==3984||sum(B)!==3215911868){
-    /* agar logo ka code paste hote waqt kharab ho gaya ho to ye saaf sunehri coin dikhega, adha logo nahi */
-    var svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'><defs><radialGradient id='g' cx='50%' cy='38%' r='62%'><stop offset='0' stop-color='#ffe27a'/><stop offset='1' stop-color='#b8860b'/></radialGradient></defs><circle cx='36' cy='36' r='35' fill='#111'/><circle cx='36' cy='36' r='32' fill='url(#g)'/><circle cx='36' cy='36' r='26' fill='none' stroke='#111' stroke-width='2'/><text x='36' y='43' font-size='21' font-weight='bold' text-anchor='middle' fill='#111' font-family='Arial,sans-serif'>BHN</text></svg>";
-    LOGO="data:image/svg+xml;utf8,"+encodeURIComponent(svg);
-  }
-  document.querySelectorAll('img[data-logo]').forEach(function(i){i.src=LOGO;});
-})();
+const LOGO="data:image/webp;base64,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";
+document.querySelectorAll('img[data-logo]').forEach(i=>i.src=LOGO);
 </script>
 
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 <script>
-const firebaseConfig={apiKey:"AIzaSyCeGWlKlBAN-Q72ivwGcBZHjHIKOdIWyvY",authDomain:"earning-app-earn-money-online.firebaseapp.com",databaseURL:"https://earning-app-earn-money-online-default-rtdb.firebaseio.com",projectId:"earning-app-earn-money-online",storageBucket:"earning-app-earn-money-online.firebasestorage.app",messagingSenderId:"158869277818",appId:"1:158869277818:web:810446faa5b4abf53c7fc3",measurementId:"G-RH0JH3EQ61"};
-firebase.initializeApp(firebaseConfig);
+firebase.initializeApp({apiKey:"AIzaSyCeGWlKlBAN-Q72ivwGcBZHjHIKOdIWyvY",authDomain:"earning-app-earn-money-online.firebaseapp.com",databaseURL:"https://earning-app-earn-money-online-default-rtdb.firebaseio.com",projectId:"earning-app-earn-money-online",storageBucket:"earning-app-earn-money-online.firebasestorage.app",messagingSenderId:"158869277818",appId:"1:158869277818:web:810446faa5b4abf53c7fc3",measurementId:"G-RH0JH3EQ61"});
 
-/* ===== SETTINGS (yahan se links badal sakte hain) ===== */
-const WHATSAPP_CHANNEL_URL="https://whatsapp.com/channel/0029Vb9Kl7CHAdNO1nXoga3Y";
+/* ===== SETTINGS ===== */
+const WHATSAPP_URL="https://whatsapp.com/channel/0029Vb9Kl7CHAdNO1nXoga3Y";
 const SUPPORT_EMAIL="Support.earnbhn@gmail.com";
+const CCX_KEY="b7u98ih9wlmxl87fll3ip25iwyapad";
+const W_STEPS=[5,7,10,13,15,18,21,24,27,30],PKR_RATE=280;
+const USD_RATE=270,BHN_PRICE_USD=0.05,USER_SHARE=0.49;
 
-/* ===== CPAlead Offerwall (home page) =====
-   CPAlead apna page iframe mein block karta hai (ERR_BLOCKED_BY_RESPONSE),
-   is liye iframe ki jagah button se offerwall direct link par khulta hai. */
-const CPALEAD_URL="https://www.fastrsrvr.com/wall/1j9AB0?subid=UID_HERE";
+let BAL_BHN=0,BAL_PKR=0,BAL_USD=0,uid=null,username='',userEmail='';
+let invites=0,claimedTiers={1:false,10:false,100:false,1000:false};
+let invitedUsers=[],withdrawHistory=[],profilePicData=null,myRefCode='';
+let userBirthday='',userPhone='',userAddress='',currentLink='',wdBusy=false;
 
-function getOfferwallUrl(){
-  return CPALEAD_URL.replace('UID_HERE',encodeURIComponent(uid));
+const $=id=>document.getElementById(id);
+const db=()=>firebase.database();
+const refCodeOf=id=>'REF'+id.substring(0,6).toUpperCase();
+function showLoader(){$('loader').style.display='flex';}
+function hideLoader(){$('loader').style.display='none';}
+function esc(s){let d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+$('supportMail').innerText=SUPPORT_EMAIL;
+
+/* BHN aur USDT 4 decimal tak (0.0001), PKR 2 decimal */
+function roundFor(c,v){let p=c==='PKR'?100:10000;return Math.round(v*p)/p;}
+
+/* ===== MENU & LINKS ===== */
+function openSidebar(){$('sidebar').classList.add('active');$('overlay').classList.add('active');}
+function closeSidebar(){$('sidebar').classList.remove('active');$('overlay').classList.remove('active');}
+function toggleSubMenu(id){$(id).classList.toggle('active');}
+function openMPage(id){closeSidebar();$(id).classList.add('open');}
+function closeMPage(id){$(id).classList.remove('open');}
+function showLink(title,icon,url,shown){
+  $('linkTitle').innerText=title;$('linkIcon').innerText=icon;$('linkShown').innerText=shown;
+  $('linkOpen').href=url;$('linkMsg').innerText='';currentLink=shown;openMPage('linkPage');
 }
-function openOfferwallSheet(){
-  let u=getOfferwallUrl();
-  showLink('CPAlead Offerwall','🎁',u,u);
+function copyLink(){
+  navigator.clipboard.writeText(currentLink).then(()=>$('linkMsg').innerText='✅ Copied!').catch(()=>$('linkMsg').innerText='Upar se text copy karein');
 }
+function openChannel(){showLink('WhatsApp Channel','💬',WHATSAPP_URL,WHATSAPP_URL);}
+function openSupport(){showLink('Gmail Support','📧','https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(SUPPORT_EMAIL),SUPPORT_EMAIL);}
+
+/* ===== OFFERWALL ===== */
+function offerUrl(){return 'https://c.cx.ua/offerwall/'+CCX_KEY+'/'+encodeURIComponent(uid);}
+function openOfferwallSheet(){showLink('Offerwall','🎁',offerUrl(),offerUrl());}
 function loadOfferwall(){
-  let box=document.getElementById('wallContainer');
-  if(!box||!uid)return;
-  if(box.dataset.loaded===uid)return;
+  let box=$('wallContainer');
+  if(!uid||box.dataset.loaded===uid)return;
   box.dataset.loaded=uid;
-  let url=getOfferwallUrl();
-  box.style.minHeight='0';
-  box.style.padding='22px 16px';
-  box.style.display='block';
-  box.style.textAlign='center';
-  box.innerHTML=
-    '<div style="font-size:42px;">🎁</div>'+
-    '<div style="font-weight:800;font-size:18px;color:#fff;margin:6px 0 4px;">Complete Offers & Earn</div>'+
-    '<div style="font-size:12px;color:#c9b8f5;margin-bottom:16px;">Tap the button to open the offerwall</div>'+
-    '<a href="'+url+'" target="_blank" rel="noopener" style="display:block;padding:14px;border-radius:14px;font-weight:800;font-size:15px;color:#fff;text-decoration:none;background:linear-gradient(135deg,#00e0c6,#8e2de2 55%,#4a00e0);box-shadow:0 6px 20px rgba(142,45,226,.5);">🚀 Open Offerwall</a>'+
-    '<div style="margin-top:14px;"><span class="link" style="color:#8ff7dd;" onclick="openOfferwallSheet()">Not opening? Tap here</span></div>';
+  box.innerHTML='<iframe src="'+offerUrl()+'" style="width:100%;height:600px;border:0;"></iframe><p><span class="link" onclick="openOfferwallSheet()">Not opening? Tap here</span></p>';
 }
-
-/* Withdrawal rules */
-const MIN_PKR=7000,MAX_PKR=10000,MIN_USD=25,MAX_USD=30;
-
-/* ===== Earning split: user 49% / owner 51% ===== */
-const USER_SHARE=0.49;
 function creditEarning(totalBHN,source){
   totalBHN=Number(totalBHN)||0;
   if(totalBHN<=0||!uid)return Promise.resolve();
-  let userPart=Math.round(totalBHN*USER_SHARE*100)/100;
-  let ownerPart=Math.round((totalBHN-userPart)*100)/100;   // baqi hissa owner ka, total hamesha poora
-  let id=firebase.database().ref('owner/ledger').push().key;
-  let entry={uid:uid,username:username||'',total:totalBHN,userShare:userPart,ownerShare:ownerPart,source:source||'task',date:new Date().toLocaleString(),ts:Date.now()};
-  BAL_BHN=Math.round((BAL_BHN+userPart)*100)/100;
+  let userPart=roundFor('BHN',totalBHN*USER_SHARE);
+  let ownerPart=roundFor('BHN',totalBHN-userPart);
+  let id=db().ref('owner/ledger').push().key;
+  BAL_BHN=roundFor('BHN',BAL_BHN+userPart);
   let u={};
   u['users/'+uid+'/balanceBHN']=BAL_BHN;
   u['owner/balanceBHN']=firebase.database.ServerValue.increment(ownerPart);
-  u['owner/ledger/'+id]=entry;
+  u['owner/ledger/'+id]={uid:uid,username:username,total:totalBHN,userShare:userPart,ownerShare:ownerPart,source:source||'task',ts:Date.now()};
   updateBalanceDisplay();
-  return firebase.database().ref().update(u);
+  return db().ref().update(u);
 }
 
-const BHN_PRICE_USD=0.05;
-let BAL_BHN=0,BAL_PKR=0,BAL_USD=0,uid=null,username='',userEmail='';
-let dailyReset=0,invites=0,claimedTiers={1:false,10:false,100:false,1000:false};
-let invitedUsers=[],withdrawHistory=[],USD_RATE=280;
-let profilePicData=null;
-let myRefCode='';
-let userBirthday='',userPhone='',userAddress='';
-
-document.getElementById('supportMail').innerText=SUPPORT_EMAIL;
-
-/* Withdraw button state (balance check only) */
-function updateWithdrawState(){
-  let btn=document.getElementById('wdBtn'),st=document.getElementById('wdStatus');
-  if(!btn||!st)return;
-  let enough=(BAL_PKR>=MIN_PKR)||(BAL_USD>=MIN_USD);
-  if(!enough){
-    btn.disabled=true;st.style.color='#fca5a5';st.innerText='Your balance is low.';
-  }else{
-    btn.disabled=false;st.style.color='#86efac';st.innerText='Withdrawal is open ✅';
-  }
+/* ===== COMPLETE PROFILE ===== */
+function completeProfile(){
+  let country=$('cpCountry').value,first=$('cpFirst').value.trim(),last=$('cpLast').value.trim(),phone=$('cpPhone').value.trim();
+  if(!country||!first||!last||!phone){$('cpMsg').innerText='Sab fields bharein';return;}
+  if(phone.replace(/\D/g,'').length<7){$('cpMsg').innerText='Sahi phone number likhein';return;}
+  showLoader();
+  db().ref('users/'+uid).update({country:country,firstName:first,lastName:last,phone:phone,profileComplete:true}).then(()=>{
+    userPhone=phone;hideLoader();closeMPage('completePage');openMPage('successPage');
+  }).catch(e=>{hideLoader();$('cpMsg').innerText=e.message;});
 }
 
-/* ===== LINKS: https only + Copy option (app ke error se bachne ke liye) ===== */
-function showWelcomeTip(){document.getElementById('tipPage').classList.add('open');}
-let currentLink='';
-function showLink(title,icon,url,shown){
-  closeSidebar();
-  document.getElementById('linkTitle').innerText=title;
-  document.getElementById('linkIcon').innerText=icon;
-  document.getElementById('linkShown').innerText=shown;
-  document.getElementById('linkOpen').href=url;
-  document.getElementById('linkMsg').innerText='';
-  currentLink=shown;
-  document.getElementById('linkPage').classList.add('open');
-}
-function copyLink(){
-  let msg=document.getElementById('linkMsg');
-  function ok(){msg.style.color='#86efac';msg.innerText='✅ Copied!';}
-  function fail(){msg.style.color='#fca5a5';msg.innerText='Copy nahi hua, upar se text copy karein';}
-  function fallback(){
-    try{let t=document.createElement('textarea');t.value=currentLink;document.body.appendChild(t);t.select();let r=document.execCommand('copy');document.body.removeChild(t);if(r){ok();}else{fail();}}
-    catch(e){fail();}
-  }
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(currentLink).then(ok).catch(fallback);}else{fallback();}
-}
-function openChannel(){showLink('WhatsApp Channel','💬',WHATSAPP_CHANNEL_URL,WHATSAPP_CHANNEL_URL);}
-function openSupport(){showLink('Gmail Support','📧',"https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(SUPPORT_EMAIL)+"&su="+encodeURIComponent("Support - Earning App"),SUPPORT_EMAIL);}
-
+/* ===== PROFILE ===== */
 function changeProfilePic(event){
   let file=event.target.files[0];if(!file)return;
-  let reader=new FileReader();
-  reader.onload=function(e){profilePicData=e.target.result;updateProfilePicUI();localStorage.setItem('profilePic_'+uid,profilePicData);};
-  reader.readAsDataURL(file);
+  let r=new FileReader();
+  r.onload=e=>{profilePicData=e.target.result;updateProfilePicUI();localStorage.setItem('profilePic_'+uid,profilePicData);};
+  r.readAsDataURL(file);
 }
 function updateProfilePicUI(){
-  ['sidebarPic','homeProfilePic','profilePagePic'].forEach(function(id){
-    let el=document.getElementById(id);if(!el)return;
-    if(profilePicData){el.innerHTML='<img src="'+profilePicData+'" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">';}
-    else{el.innerText=userEmail?userEmail.charAt(0).toUpperCase():'U';}
+  ['sidebarPic','homeProfilePic','profilePagePic'].forEach(id=>{
+    if(profilePicData)$(id).innerHTML='<img src="'+profilePicData+'" style="width:100%;height:100%;object-fit:cover;">';
+    else $(id).innerText=userEmail?userEmail.charAt(0).toUpperCase():'U';
   });
 }
-
-async function fetchLiveRate(){
-  let loadEl=document.getElementById('rateLoading'),rateEl=document.getElementById('rateText'),timeEl=document.getElementById('rateTime');
-  if(loadEl)loadEl.innerText='🔄 Fetching live rate...';
-  try{
-    let res=await fetch('https://api.exchangerate-api.com/v4/latest/USD');
-    let data=await res.json();USD_RATE=data.rates.PKR;
-    if(rateEl)rateEl.innerHTML=`1 USDT = ${USD_RATE.toFixed(2)} PKR <span class="live-badge">LIVE</span>`;
-    if(timeEl)timeEl.innerText='Updated: '+new Date().toLocaleTimeString();
-    if(loadEl)loadEl.innerText='✅ Live rate loaded!';
-    setTimeout(()=>{if(loadEl)loadEl.innerText='';},2000);calculateConvert();
-  }catch(e){
-    if(rateEl)rateEl.innerHTML=`1 USDT = ${USD_RATE.toFixed(2)} PKR <span style="background:orange" class="live-badge">OFFLINE</span>`;
-    if(loadEl)loadEl.innerText='⚠️ Offline rate used';calculateConvert();
-  }
-}
-
-/* ===== CONVERT: BHN / PKR / USDT (har taraf) ===== */
-const CV_FIELD={BHN:'balanceBHN',PKR:'balancePKR',USDT:'balanceUSD'};
-function getBal(c){return c==='BHN'?BAL_BHN:(c==='PKR'?BAL_PKR:BAL_USD);}
-function setBal(c,v){if(c==='BHN')BAL_BHN=v;else if(c==='PKR')BAL_PKR=v;else BAL_USD=v;}
-function toUSDT(c,amt){return c==='BHN'?amt*BHN_PRICE_USD:(c==='PKR'?amt/USD_RATE:amt);}
-function fromUSDT(c,usd){return c==='BHN'?usd/BHN_PRICE_USD:(c==='PKR'?usd*USD_RATE:usd);}
-function roundFor(c,v){return c==='USDT'?Math.round(v*10000)/10000:Math.round(v*100)/100;}
-function fmtCur(c,v){return c==='USDT'?Number(v.toFixed(4)):Number(v.toFixed(2));}
-function convertAmount(from,to,amt){return roundFor(to,fromUSDT(to,toUSDT(from,amt)));}
-function swapCurrencies(){
-  let f=document.getElementById('cvFrom'),t=document.getElementById('cvTo'),x=f.value;
-  f.value=t.value;t.value=x;calculateConvert();
-}
-function calculateConvert(){
-  let from=document.getElementById('cvFrom').value,to=document.getElementById('cvTo').value;
-  let amt=parseFloat(document.getElementById('cvAmount').value)||0;
-  let out=(from===to)?0:convertAmount(from,to,amt);
-  document.getElementById('cvOut').value=(to==='USDT')?out.toFixed(4):out.toFixed(2);
-  document.getElementById('cvAvail').innerText='Available: '+fmtCur(from,getBal(from))+' '+from;
-  document.getElementById('cvRate').innerText='1 '+from+' = '+(Math.round(fromUSDT(to,toUSDT(from,1))*10000)/10000)+' '+to;
-}
-function convertNow(){
-  let from=document.getElementById('cvFrom').value,to=document.getElementById('cvTo').value;
-  let amt=roundFor(from,parseFloat(document.getElementById('cvAmount').value)||0);
-  if(from===to){alert("Please choose two different currencies");return;}
-  if(amt<=0){alert("Enter a valid amount");return;}
-  if(amt>getBal(from)+0.00001){alert("Insufficient "+from+": "+fmtCur(from,getBal(from)));return;}
-  let out=convertAmount(from,to,amt);
-  if(out<=0){alert("Amount is too small to convert");return;}
-  showLoader();
-  let oldFrom=getBal(from),oldTo=getBal(to);
-  setBal(from,roundFor(from,oldFrom-amt));
-  setBal(to,roundFor(to,oldTo+out));
-  updateBalanceDisplay();
-  let u={};u[CV_FIELD[from]]=getBal(from);u[CV_FIELD[to]]=getBal(to);
-  firebase.database().ref("users/"+uid).update(u).then(()=>{
-    hideLoader();
-    alert("✅ "+fmtCur(from,amt)+" "+from+" → "+fmtCur(to,out)+" "+to);
-    document.getElementById('cvAmount').value="";calculateConvert();
-  }).catch(e=>{
-    setBal(from,oldFrom);setBal(to,oldTo);hideLoader();updateBalanceDisplay();calculateConvert();
-    alert("Convert failed: "+e.message);
-  });
-}
-
-function signup(){
-  showLoader();
-  let email=document.getElementById("email").value,pass=document.getElementById("pass").value;
-  let user=document.getElementById("user").value,refBy=document.getElementById("refInput").value.trim().toUpperCase();
-  firebase.auth().createUserWithEmailAndPassword(email,pass).then((cred)=>{
-    uid=cred.user.uid;let refCode="REF"+uid.substring(0,6).toUpperCase();
-    firebase.database().ref("users/"+uid).set({
-      username:user,email:email,balanceBHN:0,balancePKR:0,balanceUSD:0,
-      dailyReset:Date.now(),refCode,invites:0,claimedTiers,
-      invitedUsers:[],withdrawHistory:[],referredBy:refBy||null
-    }).then(()=>{
-      if(refBy){
-        firebase.database().ref("users").orderByChild("refCode").equalTo(refBy).once("value").then((snap)=>{
-          snap.forEach((child)=>{
-            let inviterData=child.val();
-            let newInvites=(inviterData.invites||0)+1;
-            let newInvitedUsers=inviterData.invitedUsers||[];
-            newInvitedUsers.push(user||email);
-            firebase.database().ref("users/"+child.key).update({invites:newInvites,invitedUsers:newInvitedUsers});
-          });
-        });
-      }
-      hideLoader();alert("Account Created! Referral code: "+refCode);showLogin();showWelcomeTip();
-    });
-  }).catch(e=>{hideLoader();document.getElementById("err").innerText=e.message;});
-}
-
-function openSidebar(){document.getElementById('sidebar').classList.add('active');document.getElementById('overlay').classList.add('active');}
-function closeSidebar(){document.getElementById('sidebar').classList.remove('active');document.getElementById('overlay').classList.remove('active');}
-function toggleSubMenu(id){document.getElementById(id).classList.toggle('active');}
-
-/* ===== MENU PAGES ===== */
-function openMPage(id){closeSidebar();document.getElementById(id).classList.add('open');}
-function closeMPage(id){document.getElementById(id).classList.remove('open');}
-
 function openProfilePage(){
-  document.getElementById('pfEmail').value=userEmail||'';
-  document.getElementById('pfName').value=username||'';
-  document.getElementById('pfBirth').value=userBirthday||'';
-  document.getElementById('pfPhone').value=userPhone||'';
-  document.getElementById('pfAddress').value=userAddress||'';
-  document.getElementById('pfMsg').innerText='';
-  updateProfilePicUI();
-  openMPage('profilePage');
+  $('pfEmail').value=userEmail;$('pfName').value=username;$('pfBirth').value=userBirthday;
+  $('pfPhone').value=userPhone;$('pfAddress').value=userAddress;$('pfMsg').innerText='';
+  updateProfilePicUI();openMPage('profilePage');
 }
 function saveProfile(){
-  let name=document.getElementById('pfName').value.trim();
-  let msg=document.getElementById('pfMsg');
-  if(!name){msg.style.color='#fca5a5';msg.innerText='Username likhein';return;}
-  let b=document.getElementById('pfBirth').value,p=document.getElementById('pfPhone').value.trim(),a=document.getElementById('pfAddress').value.trim();
+  let name=$('pfName').value.trim();
+  if(!name){$('pfMsg').innerText='Username likhein';return;}
+  let b=$('pfBirth').value,p=$('pfPhone').value.trim(),a=$('pfAddress').value.trim();
   showLoader();
-  firebase.database().ref("users/"+uid).update({username:name,birthday:b,phone:p,address:a}).then(()=>{
+  db().ref('users/'+uid).update({username:name,birthday:b,phone:p,address:a}).then(()=>{
     username=name;userBirthday=b;userPhone=p;userAddress=a;
-    document.getElementById('homeUsername').innerText=username;
-    hideLoader();msg.style.color='#86efac';msg.innerText='✅ Profile saved!';
-  }).catch(e=>{hideLoader();msg.style.color='#fca5a5';msg.innerText=e.message;});
+    $('homeUsername').innerText=name;hideLoader();$('pfMsg').innerText='✅ Profile saved!';
+  }).catch(e=>{hideLoader();$('pfMsg').innerText=e.message;});
 }
-
 function changePasswordNow(){
-  let cur=document.getElementById('curPw').value,np=document.getElementById('newPw').value,cp=document.getElementById('confPw').value;
-  let msg=document.getElementById('pwMsg');msg.style.color='#fca5a5';
+  let cur=$('curPw').value,np=$('newPw').value,cp=$('confPw').value,msg=$('pwMsg');
   let user=firebase.auth().currentUser;
   if(!user){msg.innerText='Pehle login karein';return;}
   if(!cur||!np||!cp){msg.innerText='Sab fields bharein';return;}
   if(np.length<6){msg.innerText='New password kam az kam 6 characters ka ho';return;}
-  if(np!==cp){msg.innerText='New password aur confirm password match nahi karte';return;}
+  if(np!==cp){msg.innerText='Passwords match nahi karte';return;}
   showLoader();
-  let cred=firebase.auth.EmailAuthProvider.credential(user.email,cur);
-  user.reauthenticateWithCredential(cred).then(()=>user.updatePassword(np)).then(()=>{
-    hideLoader();
-    document.getElementById('curPw').value='';document.getElementById('newPw').value='';document.getElementById('confPw').value='';
-    msg.innerText='';alert("Password changed!");closeMPage('pwPage');
+  user.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(user.email,cur))
+  .then(()=>user.updatePassword(np)).then(()=>{
+    hideLoader();['curPw','newPw','confPw'].forEach(id=>$(id).value='');
+    msg.innerText='';alert('Password changed!');closeMPage('pwPage');
   }).catch(e=>{hideLoader();msg.innerText=e.message;});
-}
-
-/* Real delete: password se verify -> database data delete -> Firebase account delete */
-function runDelete(user,done){
-  let pw=prompt("Security ke liye apna password likhein:");
-  if(!pw)return;
-  showLoader();
-  let cred=firebase.auth.EmailAuthProvider.credential(user.email,pw);
-  user.reauthenticateWithCredential(cred).then(()=>{
-    firebase.database().ref("users/"+user.uid).off();
-    return firebase.database().ref("users/"+user.uid).remove();
-  }).then(()=>user.delete()).then(()=>{hideLoader();done();}).catch(e=>{hideLoader();alert("Error: "+e.message);});
 }
 function deleteAccountNow(){
   closeSidebar();
   let user=firebase.auth().currentUser;
-  if(!user){alert("Pehle Login karein, phir Delete Account dabayein.");return;}
-  if(!confirm("Account delete karna chahte hain? Balance bhi khatam ho jayega aur ye wapas nahi hoga!"))return;
-  runDelete(user,function(){alert("Aapka account delete ho gaya hai.");location.reload();});
+  if(!user){alert('Pehle Login karein.');return;}
+  if(!confirm('Account delete karna chahte hain? Balance bhi khatam ho jayega!'))return;
+  let pw=prompt('Security ke liye apna password likhein:');
+  if(!pw)return;
+  showLoader();
+  user.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(user.email,pw))
+  .then(()=>{db().ref('users/'+user.uid).off();return db().ref('users/'+user.uid).remove();})
+  .then(()=>user.delete()).then(()=>{alert('Account delete ho gaya.');location.reload();})
+  .catch(e=>{hideLoader();alert('Error: '+e.message);});
 }
 
-/* ===== LEGAL: Terms / Privacy / Delete Account (in-app) ===== */
-const LEGAL_DATA={
-terms:{title:"Terms & Conditions - EarnBHN",html:`
-<p><b>Last Updated:</b> 10 November 2026 | <b>Website:</b> earnbhn.web.app</p>
-<p><b>By using EarnBHN, you agree to all these terms. If you do not agree, please do not use the app or website.</b></p>
-<h2>1. Eligibility</h2>
-<p>1.1 You must be 18 years or older, or have your parent's permission to use EarnBHN.<br>1.2 One person may create only ONE account. Multiple accounts are strictly prohibited.<br>1.3 You must provide correct information. A fake name, fake phone number or fake payment details are not allowed.</p>
-<h2>2. How Earning Works</h2>
-<p>2.1 Users earn coins and rewards by completing tasks such as watching ads, installing apps, playing games, inviting friends and completing surveys.<br>2.2 Coins have no cash value until they are converted at the current rate shown in the app.<br>2.3 EarnBHN reserves the right to change earning rates, task rewards and withdrawal limits at any time without prior notice.<br>2.4 BHN, PKR and USDT balances can be converted into each other at the rates shown in the app.</p>
-<h2>3. Withdrawal Policy</h2>
-<p>3.1 JazzCash: minimum Rs. 7,000 and maximum Rs. 10,000 per request. Binance: minimum 25 USDT and maximum 30 USDT per request.<br>3.2 You can request a withdrawal only when your balance reaches the minimum amount for the selected method.<br>3.3 Every request starts as "Pending". After verification it changes to "Approving", and once the payment has been sent it changes to "Approved".<br>3.4 Payments are processed within 24 to 72 working hours after verification.<br>3.5 Withdrawals are supported only on JazzCash and Binance accounts provided by the user. The user is responsible for any wrong account details.<br>3.6 If any fraud is detected, the withdrawal will be cancelled and the account will be permanently banned.</p>
-<h2>4. Fraud & Fair Use Policy - Most Important</h2>
-<p>4.1 Using a VPN, proxy, fake GPS, emulator, auto clicker, bot, multiple devices or fake referrals is strictly prohibited.<br>4.2 If you complete fake tasks, fake installs or commit ad fraud, your account will be banned without warning and your balance will be set to zero.<br>4.3 Self-referral, fake referrals and referral farming are considered fraud.<br>4.4 We use an automated fraud detection system. The decision of the system is final.</p>
-<h2>5. Account Termination</h2>
-<p>5.1 EarnBHN may suspend or delete any account at any time if the user violates these terms.<br>5.2 The balance of a banned account will not be refunded.<br>5.3 Users can also delete their own account at any time using the Delete Account option.</p>
-<h2>6. Third Party Services</h2>
-<p>6.1 EarnBHN uses Google Firebase and, when ads are added, Google AdMob and other third-party ad networks. Their ads and policies are separate from ours.<br>6.2 We are not responsible for the content of third-party apps or websites.</p>
-<h2>7. Disclaimer</h2>
-<p>7.1 Earnings depend on your activity and the availability of tasks. We do not guarantee any fixed income.<br>7.2 EarnBHN is not a job, an investment or a Ponzi scheme. It is a rewards platform.<br>7.3 The service may be changed, updated or stopped at any time.</p>
-<h2>8. Changes To These Terms</h2>
-<p>We may update these terms at any time. Updated terms apply as soon as they are published in the app or on the website.</p>
-<h2>9. Contact Us</h2>
-<p>Email: Support.earnbhn@gmail.com<br>Website: https://earnbhn.web.app</p>
-<p><a style="color:#c084fc;text-decoration:underline;" onclick="openLegal('privacy')">Privacy Policy</a></p>`},
-privacy:{title:"Privacy Policy - EarnBHN",html:`
-<p><b>Last Updated:</b> 10 November 2026 | <b>App:</b> EarnBHN | <b>Website:</b> earnbhn.web.app</p>
-<p><b>Your privacy is important to us. This policy explains what data we collect and how we use it.</b></p>
-<h2>1. Information We Collect</h2>
-<p><b>a) Personal Information:</b> Username, email, password (encrypted by Firebase), optional profile details (birthday, phone number, address) that you choose to provide, and your JazzCash or Binance account details for withdrawals.<br><b>b) Usage Data:</b> Coins earned, invites and withdrawal history.<br><b>c) Advertising Data:</b> When AdMob or other ad networks are added, ad interaction data.</p>
-<h2>2. How We Use Your Data</h2>
-<p>2.1 To create your account and log you in.<br>2.2 To track your earnings and process withdrawals.<br>2.3 To prevent fraud, VPN use, bots and fake referrals.<br>2.4 To improve the app and build new features.<br>2.5 To show ads (when ads are added).</p>
-<h2>3. Third Party Services We Use</h2>
-<p>We use the following trusted third-party services:<br>- Google Firebase (Database, Authentication, Hosting)<br>- Google AdMob (Ads, when added)<br>- Google Play Services<br>These services have their own privacy policies.</p>
-<h2>4. Data Sharing</h2>
-<p>4.1 We do not sell your data to anyone.<br>4.2 Data is shared only when: (a) the law requires it, (b) we need to prevent fraud, or (c) we need to process a payment.<br>4.3 Ad networks receive only anonymous data, and only to show ads.</p>
-<h2>5. Data Security</h2>
-<p>We use secure Firebase servers. However, no method of transmission over the internet is 100% secure, so please never share your password or OTP with anyone.</p>
-<h2>6. Cookies</h2>
-<p>The app uses cookies and local storage to keep you logged in. You can turn off cookies in your browser settings.</p>
-<h2>7. Children's Privacy</h2>
-<p>EarnBHN is not intended for children under 13 years of age. If we learn that we have collected a child's data, we will delete it.</p>
-<h2>8. Your Rights</h2>
-<p>You can at any time: (a) view your data, (b) request deletion of your data, and (c) delete your account using the Delete Account option or by emailing us.</p>
-<h2>9. Data Deletion</h2>
-<p>When you delete your account, your username, email and earning data are deleted immediately, except for data that we must keep by law (such as payment records).</p>
-<h2>10. Contact Us</h2>
-<p>Email: Support.earnbhn@gmail.com<br>Website: https://earnbhn.web.app</p>
-<p><a style="color:#c084fc;text-decoration:underline;" onclick="openLegal('terms')">Terms & Conditions</a></p>`},
-delete:{title:"Delete Account - EarnBHN",html:`
-<h2>How To Delete Your Account</h2>
-<p>When you delete your account, your <b>username, email, balance and earning history are deleted immediately</b>. This cannot be undone. Payment records may be kept only where required by law.</p>
-<p><b>Note:</b> For security, you will be asked for your password again.</p>
-<button onclick="closeLegal();deleteAccountNow()" style="background:#dc2626;color:#fff;border:none;padding:13px 20px;border-radius:12px;font-weight:800;width:100%;margin-top:10px">Delete My Account</button>
-<p style="margin-top:14px">Or email us at: <b>Support.earnbhn@gmail.com</b></p>`}
-};
-function openLegal(type){
-  closeSidebar();
-  document.getElementById('legalTitle').innerText=LEGAL_DATA[type].title;
-  let b=document.getElementById('legalBody');b.innerHTML=LEGAL_DATA[type].html;b.scrollTop=0;
-  document.getElementById('legalModal').classList.add('open');
+/* ===== CONVERT ===== */
+const CV_FIELD={BHN:'balanceBHN',PKR:'balancePKR',USDT:'balanceUSD'};
+function getBal(c){return c==='BHN'?BAL_BHN:c==='PKR'?BAL_PKR:BAL_USD;}
+function setBal(c,v){if(c==='BHN')BAL_BHN=v;else if(c==='PKR')BAL_PKR=v;else BAL_USD=v;}
+function toUSDT(c,a){return c==='BHN'?a*BHN_PRICE_USD:c==='PKR'?a/USD_RATE:a;}
+function fromUSDT(c,u){return c==='BHN'?u/BHN_PRICE_USD:c==='PKR'?u*USD_RATE:u;}
+function convertAmount(f,t,a){return roundFor(t,fromUSDT(t,toUSDT(f,a)));}
+function swapCurrencies(){
+  let x=$('cvFrom').value;$('cvFrom').value=$('cvTo').value;$('cvTo').value=x;calculateConvert();
 }
-function closeLegal(){document.getElementById('legalModal').classList.remove('open');}
+function calculateConvert(){
+  let f=$('cvFrom').value,t=$('cvTo').value,a=parseFloat($('cvAmount').value)||0;
+  $('cvOut').value=f===t?'0':convertAmount(f,t,a);
+  $('cvAvail').innerText='Available: '+roundFor(f,getBal(f))+' '+f;
+  $('cvRate').innerText='1 '+f+' = '+Math.round(fromUSDT(t,toUSDT(f,1))*10000)/10000+' '+t;
+}
+function convertNow(){
+  let f=$('cvFrom').value,t=$('cvTo').value,a=roundFor(f,parseFloat($('cvAmount').value)||0);
+  if(f===t){alert('Do alag currencies chunein');return;}
+  if(a<=0){alert('Sahi amount likhein');return;}
+  if(a>getBal(f)+0.000001){alert('Insufficient '+f);return;}
+  let out=convertAmount(f,t,a);
+  if(out<=0){alert('Amount bohat kam hai');return;}
+  showLoader();
+  let oldF=getBal(f),oldT=getBal(t),u={};
+  setBal(f,roundFor(f,oldF-a));setBal(t,roundFor(t,oldT+out));
+  u[CV_FIELD[f]]=getBal(f);u[CV_FIELD[t]]=getBal(t);
+  db().ref('users/'+uid).update(u).then(()=>{
+    hideLoader();updateBalanceDisplay();alert('✅ '+a+' '+f+' → '+out+' '+t);
+    $('cvAmount').value='';calculateConvert();
+  }).catch(e=>{setBal(f,oldF);setBal(t,oldT);hideLoader();updateBalanceDisplay();alert('Convert failed: '+e.message);});
+}
 
-function logout(){firebase.auth().signOut().then(()=>location.reload());closeSidebar();}
-function showSignup(){document.getElementById("login").style.display="none";document.getElementById("signup").style.display="block";document.getElementById("forgot").style.display="none";document.getElementById("authHeading").innerText="Welcome to Earning App";}
-function showLogin(){document.getElementById("signup").style.display="none";document.getElementById("login").style.display="block";document.getElementById("forgot").style.display="none";document.getElementById("authHeading").innerText="Welcome Back to Earning App";}
-function showForgot(){document.getElementById("login").style.display="none";document.getElementById("signup").style.display="none";document.getElementById("forgot").style.display="block";document.getElementById("authHeading").innerText="Reset Your Password";}
-function startAsNew(){document.getElementById("welcomeSelect").style.display="none";document.getElementById("auth").style.display="block";showSignup();}
-function startAsOld(){document.getElementById("welcomeSelect").style.display="none";document.getElementById("auth").style.display="block";showLogin();}
-window.addEventListener("load",function(){
-  setTimeout(function(){
-    let sp=document.getElementById("splash");
-    sp.classList.add("fade-out");
-    setTimeout(function(){
-      sp.style.display="none";
-      document.getElementById("welcomeSelect").style.display="block";
-    },500);
-  },2200);
-});
-function showLoader(){document.getElementById("loader").style.display="flex";}
-function hideLoader(){document.getElementById("loader").style.display="none";}
-function sendResetEmail(){
-  showLoader();let email=document.getElementById("forgotEmail").value;
-  if(!email){hideLoader();document.getElementById("forgotErr").innerText="Enter email";return;}
-  firebase.auth().sendPasswordResetEmail(email).then(()=>{hideLoader();document.getElementById("forgotErr").innerText="";document.getElementById("forgotSuccess").innerText="Reset link sent!";setTimeout(()=>{showLogin();},3000);}).catch(e=>{hideLoader();document.getElementById("forgotErr").innerText=e.message;});
+/* ===== WITHDRAW ===== */
+function nextMin(){
+  let n=withdrawHistory.filter(w=>w.status!=='Rejected').length;
+  let usd=W_STEPS[Math.min(n,W_STEPS.length-1)];
+  return {usd:usd,pkr:usd*PKR_RATE};
 }
-function login(){
-  showLoader();let email=document.getElementById("loginEmail").value,pass=document.getElementById("loginPass").value;
-  firebase.auth().signInWithEmailAndPassword(email,pass).then((cred)=>{
-    uid=cred.user.uid;userEmail=email;
-    firebase.database().ref("users/"+uid).once("value").then((snap)=>{
-      let data=snap.val();
-      if(!data){
-        data={username:email.split('@')[0],email:email,balanceBHN:0,balancePKR:0,balanceUSD:0,dailyReset:Date.now(),refCode:"REF"+uid.substring(0,6).toUpperCase(),invites:0,claimedTiers:{1:false,10:false,100:false,1000:false},invitedUsers:[],withdrawHistory:[]};
-        firebase.database().ref("users/"+uid).set(data).catch(e=>console.log("Could not create missing profile:",e.message));
-      }
-      BAL_BHN=data.balanceBHN||0;BAL_PKR=data.balancePKR||0;BAL_USD=data.balanceUSD||0;username=data.username||'User';
-      userBirthday=data.birthday||'';userPhone=data.phone||'';userAddress=data.address||'';
-      dailyReset=data.dailyReset||Date.now();
-      invites=data.invites||0;claimedTiers=data.claimedTiers||claimedTiers;
-      invitedUsers=data.invitedUsers||[];withdrawHistory=normalizeHistory(data.withdrawHistory);
-      myRefCode=data.refCode||'REF'+uid.substring(0,6).toUpperCase();
-      profilePicData=localStorage.getItem('profilePic_'+uid)||null;
-      hideLoader();
-      document.getElementById("auth").style.display="none";
-      document.getElementById("nav").style.display="flex";
-      document.getElementById('userEmail').innerText=email;
-      document.getElementById('homeUsername').innerText=username||email;
-      updateProfilePicUI();
-      go("home");showWelcomeTip();
-      firebase.database().ref("users/"+uid).on("value",(snap)=>{
-        let d=snap.val();if(!d)return;
-        invites=d.invites||0;invitedUsers=d.invitedUsers||[];claimedTiers=d.claimedTiers||claimedTiers;
-        BAL_BHN=d.balanceBHN||0;BAL_PKR=d.balancePKR||0;BAL_USD=d.balanceUSD||0;
-        withdrawHistory=normalizeHistory(d.withdrawHistory);
-        let tiEl=document.getElementById('totalInvites');if(tiEl)tiEl.innerText=invites;
-        renderInvitePage();updateBalanceDisplay();renderWithdrawHistory();
-      });
-    }).catch(e=>{hideLoader();alert("Error: "+e.message);});
-  }).catch(e=>{hideLoader();document.getElementById("loginErr").innerText=e.message;});
-}
-function go(p){
-  document.querySelectorAll(".page").forEach(x=>x.style.display="none");
-  document.getElementById(p).style.display="block";updateBalanceDisplay();
-  if(p==='invite')renderInvitePage();
-  if(p==='withdraw')renderWithdrawHistory();
-  if(p==='convert'){fetchLiveRate();calculateConvert();}
-  if(p==='home'){document.getElementById('homeUsername').innerText=username||userEmail;loadOfferwall();}
-}
-function updateBalanceDisplay(){
-  document.getElementById("balance").innerText=Number(BAL_BHN.toFixed(2));
-  document.getElementById("bal2").innerText=Number(BAL_PKR.toFixed(2));
-  document.getElementById("bal2USD").innerText=Number(BAL_USD.toFixed(2));
-  updateWithdrawState();
-}
-function renderInvitePage(){
-  let rcEl=document.getElementById("refCode");if(rcEl)rcEl.innerText=myRefCode||"REF"+uid.substring(0,6).toUpperCase();
-  let tiEl=document.getElementById("totalInvites");if(tiEl)tiEl.innerText=invites;
-  let tiers=[{count:1,reward:5},{count:10,reward:50},{count:100,reward:500},{count:1000,reward:5000}];
-  let html='';
-  tiers.forEach(t=>{
-    let progress=Math.min(invites,t.count),isClaimed=claimedTiers[t.count],isClaimable=invites>=t.count&&!isClaimed;
-    html+=`<div class="inviteTier"><h4>${t.count} Invite${t.count>1?'s':''} = ${t.reward} PKR <span style="font-size:11px;color:#10b981;">${isClaimable?'✅ Ready!':''}</span></h4><div style="font-size:12px;color:#c9b8f5;">${progress}/${t.count}</div><button onclick="handleTierClick(${t.count},${t.reward})" class="${isClaimed?'claimed':''}" ${isClaimed?'disabled':''}>${isClaimed?'✅ Claimed':isClaimable?'Claim':'Go'}</button></div>`;
-  });
-  let invEl=document.getElementById("inviteTiers");if(invEl)invEl.innerHTML=html;
-  let userList='';invitedUsers.forEach(name=>{userList+=`<div class="invitedUser">👤 ${name}</div>`;});
-  let ulEl=document.getElementById("invitedUsersList");if(ulEl)ulEl.innerHTML=userList||'<p style="color:#c9b8f5;font-size:14px;">No invites yet!</p>';
-}
-function shareApp(){
-  let code=myRefCode||"REF"+uid.substring(0,6).toUpperCase();
-  let shareText=`🎉 Earning App se BHN coin kamao!\nMera referral code: ${code}\nDownload: https://yourapp.link?ref=${code}`;
-  if(navigator.share){navigator.share({title:'Earning App',text:shareText});}
-  else{navigator.clipboard.writeText(shareText);alert("Link Copied! 🎉");}
-}
-function handleTierClick(required,reward){
-  if(invites>=required&&!claimedTiers[required]){
-    showLoader();BAL_PKR+=reward;claimedTiers[required]=true;
-    firebase.database().ref("users/"+uid).update({balancePKR:BAL_PKR,claimedTiers:claimedTiers}).then(()=>{
-      hideLoader();updateBalanceDisplay();alert(`🎉 ${reward} PKR claimed!`);renderInvitePage();
-    });
-  }else if(!claimedTiers[required]){shareApp();}
+function updateWithdrawState(){
+  let n=nextMin(),ok=BAL_PKR>=n.pkr||BAL_USD>=n.usd;
+  $('wdBtn').disabled=!ok;
+  $('wdStatus').style.color=ok?'#86efac':'#fca5a5';
+  $('wdStatus').innerText=ok?'Withdrawal is open ✅':'Your balance is low.';
+  $('wdInfo').innerHTML='Aap ki agli minimum limit:<br>💳 JazzCash: '+n.pkr+' PKR<br>🪙 Binance: '+n.usd+' USDT<br>Har withdrawal ke baad limit barhti hai (30 USDT tak).';
 }
 function changeWithdrawFields(){
-  let method=document.getElementById("method").value,html='';
-  if(method==='Binance')html=`<input id="amount" type="number" placeholder="Amount - 25 to 30 USDT"><input id="acc" placeholder="Binance Email or UID"><input id="phone" placeholder="Phone Number">`;
-  else if(method==='JazzCash')html=`<input id="amount" type="number" placeholder="Amount - 7000 to 10000 PKR"><input id="acc" placeholder="JazzCash Account Number">`;
-  else html=`<input id="amount" type="number" placeholder="Amount"><input id="acc" placeholder="Account Number">`;
-  document.getElementById("withdrawFields").innerHTML=html;
+  let m=$('method').value,n=nextMin();
+  let a=m==='Binance'?'Amount - minimum '+n.usd+' USDT':m==='JazzCash'?'Amount - minimum '+n.pkr+' PKR':'Amount';
+  let c=m==='Binance'?'Binance Email or UID':m==='JazzCash'?'JazzCash Account Number':'Account Number';
+  $('withdrawFields').innerHTML='<input id="amount" type="number" placeholder="'+a+'"><input id="acc" placeholder="'+c+'">'+(m==='Binance'?'<input id="phone" placeholder="Phone Number">':'');
 }
-function withdraw(){
-  let msgEl=document.getElementById("msg");
-  showLoader();
-  setTimeout(()=>{
-    let amt=parseFloat(document.getElementById("amount").value),m=document.getElementById("method").value;
-    let accv=document.getElementById("acc").value.trim(),phone=document.getElementById("phone")?document.getElementById("phone").value:"";
-    if(!m){hideLoader();msgEl.innerText="Select method";return;}
-    if(!amt||!accv){hideLoader();msgEl.innerText="Fill all fields";return;}
-    let isBin=(m==='Binance');
-    if(isBin){
-      if(amt<MIN_USD){hideLoader();msgEl.innerText="Minimum "+MIN_USD+" USDT";return;}
-      if(amt>MAX_USD){hideLoader();msgEl.innerText="Maximum "+MAX_USD+" USDT";return;}
-      if(amt>BAL_USD){hideLoader();msgEl.innerText="Insufficient USDT";return;}
-    }else{
-      if(amt<MIN_PKR){hideLoader();msgEl.innerText="Minimum "+MIN_PKR+" PKR";return;}
-      if(amt>MAX_PKR){hideLoader();msgEl.innerText="Maximum "+MAX_PKR+" PKR";return;}
-      if(amt>BAL_PKR){hideLoader();msgEl.innerText="Insufficient PKR";return;}
-    }
-    let oldPKR=BAL_PKR,oldUSD=BAL_USD;
-    if(isBin){BAL_USD-=amt;}else{BAL_PKR-=amt;}
-    let queue=isBin?'withdrawals_binance':'withdrawals_jazzcash';
-    let id=firebase.database().ref(queue).push().key;
-    let request={id:id,uid:uid,username:username||'',email:userEmail||'',amount:amt,method:m,account:accv,phone:phone,status:"Pending",date:new Date().toLocaleString(),ts:Date.now()};
-    let updates={};
-    updates['users/'+uid+'/balancePKR']=BAL_PKR;
-    updates['users/'+uid+'/balanceUSD']=BAL_USD;
-    updates['users/'+uid+'/withdrawHistory/'+id]=request;
-    updates[queue+'/'+id]=request;
-    firebase.database().ref().update(updates).then(()=>{
-      hideLoader();msgEl.innerText="";
-      alert(isBin?"Request sent! Admin will send within 24-48 hours.":"Withdraw request sent!");
-    }).catch(e=>{
-      BAL_PKR=oldPKR;BAL_USD=oldUSD;hideLoader();updateBalanceDisplay();msgEl.innerText="Request failed: "+e.message;
-    });
-    updateBalanceDisplay();
-  },800);
+async function withdraw(){
+  if(wdBusy)return;
+  let msg=$('msg'),m=$('method').value,amt=parseFloat($('amount').value),acc=$('acc').value.trim();
+  let phone=$('phone')?$('phone').value:'';
+  msg.innerText='';
+  if(!m){msg.innerText='Select method';return;}
+  if(!amt||!acc){msg.innerText='Fill all fields';return;}
+  let bin=m==='Binance',min=bin?nextMin().usd:nextMin().pkr;
+  if(amt<min){msg.innerText='Minimum '+min+(bin?' USDT':' PKR');return;}
+  if(amt>(bin?BAL_USD:BAL_PKR)){msg.innerText='Insufficient balance';return;}
+  wdBusy=true;showLoader();
+  try{
+    let queue=bin?'withdrawals_binance':'withdrawals_jazzcash';
+    let id=db().ref(queue).push().key;
+    let req={id:id,uid:uid,username:username,email:userEmail,amount:amt,method:m,account:acc,phone:phone,status:'Pending',date:new Date().toLocaleString(),ts:Date.now()};
+    let u={};
+    u['users/'+uid+(bin?'/balanceUSD':'/balancePKR')]=roundFor(bin?'USDT':'PKR',(bin?BAL_USD:BAL_PKR)-amt);
+    u['users/'+uid+'/withdrawHistory/'+id]=req;
+    u[queue+'/'+id]=req;
+    await db().ref().update(u);
+    alert('✅ Withdraw request sent!');changeWithdrawFields();
+  }catch(e){msg.innerText='Request failed: '+e.message;}
+  finally{wdBusy=false;hideLoader();}
 }
 function normalizeHistory(v){
   if(!v)return [];
-  let arr=Array.isArray(v)?v.filter(Boolean):Object.keys(v).map(k=>Object.assign({id:k},v[k]));
-  return arr.sort((a,b)=>(b.ts||0)-(a.ts||0));
+  return Object.values(v).filter(Boolean).sort((a,b)=>(b.ts||0)-(a.ts||0));
 }
 function renderWithdrawHistory(){
-  let html='';
-  withdrawHistory.forEach(w=>{
-    let color=w.status==='Pending'?'orange':w.status==='Approving'?'#60a5fa':(w.status==='Approved'||w.status==='Success')?'#22c55e':'#ef4444',currency=w.method==='Binance'?'USDT':'PKR';
-    html+=`<div class="wcard"><b>💸 Withdraw Request</b><br>Amount: ${w.amount} ${currency}<br>Method: ${w.method}<br>Account: ${w.account}${w.phone?'<br>Phone: '+w.phone:''}<br>Date: ${w.date}<br><span style="color:${color}">Status: ${w.status}</span></div>`;
-  });
-  document.getElementById("history").innerHTML=html||'<p style="color:#c9b8f5;">No requests yet</p>';
+  $('history').innerHTML=withdrawHistory.map(w=>{
+    let color=w.status==='Pending'?'orange':w.status==='Approving'?'#60a5fa':(w.status==='Approved'||w.status==='Success')?'#22c55e':'#ef4444';
+    return '<div class="wcard"><b>💸 Withdraw Request</b><br>Amount: '+esc(w.amount)+' '+(w.method==='Binance'?'USDT':'PKR')+'<br>Method: '+esc(w.method)+'<br>Account: '+esc(w.account)+'<br>Date: '+esc(w.date)+'<br><span style="color:'+color+'">Status: '+esc(w.status)+'</span></div>';
+  }).join('')||'<p>No requests yet</p>';
 }
+
+/* ===== INVITE ===== */
+function renderInvitePage(){
+  $('refCode').innerText=myRefCode;$('totalInvites').innerText=invites;
+  $('inviteTiers').innerHTML=[[1,5],[10,50],[100,500],[1000,5000]].map(([c,r])=>{
+    let done=claimedTiers[c],ready=invites>=c&&!done;
+    return '<div class="inviteTier"><h4>'+c+' Invite = '+r+' PKR</h4><div style="font-size:12px;">'+Math.min(invites,c)+'/'+c+'</div><button onclick="handleTierClick('+c+','+r+')" class="'+(done?'claimed':'')+'" '+(done?'disabled':'')+'>'+(done?'✅ Claimed':ready?'Claim':'Go')+'</button></div>';
+  }).join('');
+  $('invitedUsersList').innerHTML=invitedUsers.map(n=>'<div class="invitedUser">👤 '+esc(n)+'</div>').join('')||'<p>No invites yet!</p>';
+}
+function shareApp(){
+  let t='🎉 EarnBHN join karein! Referral code: '+myRefCode+'\nhttps://earnbhn.web.app/?ref='+myRefCode;
+  if(navigator.share)navigator.share({title:'EarnBHN',text:t});
+  else{navigator.clipboard.writeText(t);alert('Link copied!');}
+}
+function handleTierClick(c,r){
+  if(claimedTiers[c])return;
+  if(invites<c){shareApp();return;}
+  showLoader();BAL_PKR+=r;claimedTiers[c]=true;
+  db().ref('users/'+uid).update({balancePKR:BAL_PKR,claimedTiers:claimedTiers}).then(()=>{
+    hideLoader();updateBalanceDisplay();renderInvitePage();alert('🎉 '+r+' PKR claimed!');
+  }).catch(e=>{hideLoader();alert(e.message);});
+}
+function watchReferrals(){
+  db().ref('referrals/'+refCodeOf(uid)).on('value',snap=>{
+    let refs=snap.val();if(!refs)return;
+    db().ref('users/'+uid).transaction(d=>{
+      if(!d)return d;
+      d.referralIds=d.referralIds||{};d.invitedUsers=d.invitedUsers||[];
+      Object.keys(refs).forEach(k=>{
+        if(!d.referralIds[k]){d.referralIds[k]=true;d.invitedUsers.push(refs[k]);d.invites=(d.invites||0)+1;}
+      });
+      return d;
+    });
+  });
+}
+
+/* ===== LEGAL ===== */
+const LEGAL={
+terms:['Terms & Conditions','<p><b>Last Updated:</b> 31 December 2026</p><h2>1. Eligibility</h2><p>You must be 18 or older, or have your parent\'s permission. One account per person. Give correct information.</p><h2>2. Earning</h2><p>Earnings come from tasks, offers, surveys and invites. Coins have no cash value until converted at the rate shown in the app (1 USDT = 270 PKR). Rates and limits may change. No fixed income is guaranteed.</p><h2>3. Withdrawal</h2><p>Minimum withdrawal starts at 5 USDT (Rs. 1,400) and rises after each request: 7, 10, 13, 15, 18, 21, 24, 27, then 30 USDT (Rs. 8,400). Payments are processed within 24 to 72 working hours after verification. Only JazzCash and Binance are supported. You are responsible for correct account details.</p><h2>4. Fraud</h2><p>VPNs, bots, emulators, fake referrals, self-referrals and fake tasks are prohibited. Fraud leads to a permanent ban and loss of balance.</p><h2>5. Termination</h2><p>We may suspend accounts that break these terms. You can delete your account at any time.</p><h2>6. Third Parties</h2><p>We use Google Firebase and third-party offer networks, which have their own policies.</p><h2>Contact</h2><p>Support.earnbhn@gmail.com</p>'],
+privacy:['Privacy Policy','<p><b>Last Updated:</b> 31 December 2026</p><h2>Data We Collect</h2><p>Username, email, first and last name, country, phone number, optional profile details, JazzCash or Binance details, earnings, invites and withdrawal history.</p><h2>Use</h2><p>To run your account, track earnings, process withdrawals and prevent fraud.</p><h2>Sharing</h2><p>We do not sell your data. The c.cx.ua offerwall receives your user ID. Data is also shared when the law requires it or to process payments.</p><h2>Security</h2><p>No system is 100% secure. Never share your password or OTP. The app uses local storage.</p><h2>Children</h2><p>The app is not intended for children under 13.</p><h2>Your Rights</h2><p>You can view your data, request deletion or delete your account.</p><h2>Contact</h2><p>Support.earnbhn@gmail.com</p>'],
+delete:['Delete Account','<p>Deleting your account removes your profile, balance and history. This cannot be undone. Payment records may be kept where required by law.</p><button onclick="closeLegal();deleteAccountNow()" style="background:#dc2626;width:100%">Delete My Account</button><p>Or email: Support.earnbhn@gmail.com</p>']
+};
+function openLegal(type){
+  closeSidebar();$('legalTitle').innerText=LEGAL[type][0];$('legalBody').innerHTML=LEGAL[type][1];$('legalModal').classList.add('open');
+}
+function closeLegal(){$('legalModal').classList.remove('open');}
+
+/* ===== AUTH ===== */
+function showPanel(id,title){
+  ['login','signup','forgot'].forEach(x=>$(x).style.display=x===id?'block':'none');
+  $('authHeading').innerText=title;
+}
+function showSignup(){showPanel('signup','Welcome to Earning App');}
+function showLogin(){showPanel('login','Welcome Back to Earning App');}
+function showForgot(){showPanel('forgot','Reset Your Password');}
+function startAsNew(){$('welcomeSelect').style.display='none';$('auth').style.display='block';showSignup();}
+function startAsOld(){$('welcomeSelect').style.display='none';$('auth').style.display='block';showLogin();}
+function logout(){firebase.auth().signOut().then(()=>location.reload());}
+function sendResetEmail(){
+  let email=$('forgotEmail').value;
+  if(!email){$('forgotErr').innerText='Enter email';return;}
+  showLoader();
+  firebase.auth().sendPasswordResetEmail(email).then(()=>{hideLoader();$('forgotErr').innerText='';$('forgotSuccess').innerText='Reset link sent!';})
+  .catch(e=>{hideLoader();$('forgotErr').innerText=e.message;});
+}
+function newUser(name,email,ref){
+  return {username:name,email:email,balanceBHN:0,balancePKR:0,balanceUSD:0,refCode:refCodeOf(uid),invites:0,claimedTiers:{1:false,10:false,100:false,1000:false},referredBy:ref||null,profileComplete:false};
+}
+function signup(){
+  let email=$('email').value.trim(),pass=$('pass').value,name=$('user').value.trim(),ref=$('refInput').value.trim().toUpperCase();
+  if(!name){$('err').innerText='Username likhein';return;}
+  showLoader();
+  firebase.auth().createUserWithEmailAndPassword(email,pass).then(async cred=>{
+    uid=cred.user.uid;
+    await db().ref('users/'+uid).set(newUser(name,email,ref));
+    if(ref)await db().ref('referrals/'+ref+'/'+uid).set(name);
+    hideLoader();alert('Account Created! Ab Login karein.');showLogin();
+  }).catch(e=>{hideLoader();$('err').innerText=e.message;alert(e.message);});
+}
+function applyData(d){
+  BAL_BHN=d.balanceBHN||0;BAL_PKR=d.balancePKR||0;BAL_USD=d.balanceUSD||0;
+  username=d.username||'User';userBirthday=d.birthday||'';userPhone=d.phone||'';userAddress=d.address||'';
+  invites=d.invites||0;invitedUsers=d.invitedUsers||[];claimedTiers=d.claimedTiers||claimedTiers;
+  withdrawHistory=normalizeHistory(d.withdrawHistory);myRefCode=d.refCode||refCodeOf(uid);
+}
+function login(){
+  let email=$('loginEmail').value.trim(),pass=$('loginPass').value;
+  showLoader();
+  firebase.auth().signInWithEmailAndPassword(email,pass).then(async cred=>{
+    uid=cred.user.uid;userEmail=email;
+    let ref=db().ref('users/'+uid),data=(await ref.once('value')).val();
+    if(!data){data=newUser(email.split('@')[0],email);await ref.set(data);}
+    applyData(data);
+    profilePicData=localStorage.getItem('profilePic_'+uid);
+    hideLoader();
+    $('auth').style.display='none';$('nav').style.display='flex';$('userEmail').innerText=email;
+    updateProfilePicUI();go('home');
+    openMPage(data.profileComplete===false?'completePage':'tipPage');
+    ref.on('value',snap=>{
+      let d=snap.val();if(!d)return;
+      applyData(d);updateBalanceDisplay();renderInvitePage();renderWithdrawHistory();
+    });
+    watchReferrals();
+  }).catch(e=>{hideLoader();$('loginErr').innerText=e.message;});
+}
+
+/* ===== PAGES ===== */
+function go(p){
+  document.querySelectorAll('.page').forEach(x=>x.style.display='none');
+  $(p).style.display='block';updateBalanceDisplay();
+  if(p==='invite')renderInvitePage();
+  if(p==='withdraw')renderWithdrawHistory();
+  if(p==='convert')calculateConvert();
+  if(p==='home'){$('homeUsername').innerText=username||userEmail;loadOfferwall();}
+}
+function updateBalanceDisplay(){
+  $('balance').innerText=roundFor('BHN',BAL_BHN);
+  $('bal2').innerText=roundFor('PKR',BAL_PKR);
+  $('bal2USD').innerText=roundFor('USDT',BAL_USD);
+  updateWithdrawState();
+}
+$('refInput').value=new URLSearchParams(location.search).get('ref')||'';
+setTimeout(()=>{
+  $('splash').classList.add('fade-out');
+  setTimeout(()=>{$('splash').style.display='none';$('welcomeSelect').style.display='block';},500);
+},2200);
 </script>
 </body>
 </html>
